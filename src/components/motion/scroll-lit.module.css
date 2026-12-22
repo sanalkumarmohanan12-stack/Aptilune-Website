@@ -1,0 +1,33 @@
+/* A tall section; the statement is pinned in its middle while the words light up. */
+.lit {
+  --p: 0;
+  height: 230vh;
+  padding-top: 12vh;
+}
+.text {
+  position: sticky;
+  top: 22vh;
+  max-width: 64rem;
+  font-size: clamp(1.9rem, 4.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.word {
+  /* Each word is dim until the scroll reaches it, then fades fully in over one word's span. */
+  opacity: clamp(0.14, calc(var(--p) * (var(--n) + 4) - var(--i)), 1);
+  transition: opacity 0.15s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lit {
+    height: auto;
+    padding-block: 6rem;
+  }
+  .text {
+    position: static;
+  }
+  .word {
+    opacity: 1;
+  }
+}

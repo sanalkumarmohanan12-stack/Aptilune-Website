@@ -1,0 +1,185 @@
+.wrap {
+  display: grid;
+  gap: 1.5rem;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+.choices span {
+  margin-right: 0.35rem;
+}
+.choices button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 2rem;
+  background: var(--color-surface);
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.choices button:hover {
+  border-color: var(--color-field);
+}
+.choices button[aria-pressed="true"] {
+  border-color: var(--b);
+  box-shadow: 0 0 0 1px var(--b);
+}
+.choices i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--b);
+}
+
+.academy {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 40px 100px -40px rgb(20 200 184 / 0.35);
+}
+.academy * {
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--b);
+  color: white;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--a);
+  font-weight: 800;
+  color: var(--b);
+}
+.address {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+.welcome small,
+.instructor small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+.welcome h3 {
+  margin: 0.3rem 0 1.25rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.course {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+}
+.course > div:nth-child(2) {
+  flex: 1;
+}
+.course strong {
+  display: block;
+  margin: 0.15rem 0 0.5rem;
+}
+.thumb {
+  flex-shrink: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--b), var(--a));
+}
+.bar {
+  display: block;
+  height: 0.35rem;
+  margin-bottom: 0.4rem;
+  border-radius: 1rem;
+  background: var(--color-tint);
+}
+.bar i {
+  display: block;
+  width: 33%;
+  height: 100%;
+  border-radius: 1rem;
+  background: var(--b);
+}
+.go {
+  padding: 0.55rem 1rem;
+  border-radius: 2rem;
+  background: var(--b);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+}
+.instructor {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--a) 30%, white);
+  /* A light card: dark text, whatever the page around it. */
+  color: #16141f;
+}
+.instructor small {
+  color: #5d5a6e;
+}
+.face {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: var(--b);
+  font-weight: 700;
+  color: white;
+}
+.instructor strong {
+  display: block;
+  font-size: 1.1rem;
+}
+.instructor p {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+@media (width < 700px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .address,
+  .go {
+    display: none;
+  }
+}

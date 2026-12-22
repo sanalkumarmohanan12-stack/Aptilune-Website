@@ -1,0 +1,548 @@
+/* The learning studio on the home page: a working sample lesson. The lesson canvas stays dark, like a screen. */
+
+.studio {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(22 20 31 / 0.09);
+  border-radius: 1.375rem;
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 50px 120px -40px rgb(255 122 82 / 0.45);
+  /* A light app window on the dark page: it keeps its own dark text. */
+  --color-ink: #16141f;
+  --color-muted: #6b6780;
+  --color-line: #e7e4ee;
+  --color-surface: #fff;
+  --color-brand: #e8603c;
+  --color-brand-text: #d9532f;
+  --color-brand-soft: #fff0e8;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.3rem 1.6rem;
+  border-bottom: 1px solid rgb(22 20 31 / 0.09);
+  background: #fbfaf7;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+.meta {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #6b6780;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid rgb(232 96 60 / 0.15);
+  border-radius: 50%;
+  background: #fff0e8;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: #d9532f;
+}
+.picker {
+  display: none;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+}
+
+/* The list of lessons */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 1.8rem 0.95rem 1.4rem;
+  border-right: 1px solid rgb(22 20 31 / 0.09);
+  background: #f7f6fa;
+}
+.sidebarLabel {
+  margin: 0 0.6rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #6b6780;
+}
+.courses {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.course {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  color: #3d3950;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.course svg {
+  margin-top: 0.15rem;
+  color: #d9532f;
+}
+.course small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #6b6780;
+}
+.course:hover {
+  background: #f4f2f8;
+}
+.course[aria-pressed="true"] {
+  border-color: rgb(232 96 60 / 0.25);
+  background: #fff0e8;
+  color: #d9532f;
+}
+.course[aria-pressed="true"] svg {
+  color: #d9532f;
+}
+.progress {
+  margin-top: auto;
+  padding: 1.9rem 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #6b6780;
+}
+.track {
+  height: 3px;
+  margin: 0.75rem 0;
+  border-radius: 3px;
+  background: #e7e4ee;
+}
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #2fd6a6;
+  transition: width 0.6s;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 0.7rem 0;
+  border-top: 1px solid rgb(22 20 31 / 0.09);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #6b6780;
+}
+
+/* The lesson itself */
+.main {
+  min-width: 0;
+  padding: 0 1.6rem 1.6rem;
+}
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid rgb(22 20 31 / 0.09);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.tabs button {
+  padding: 1.45rem 0 1.1rem;
+  border-bottom: 2px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b6780;
+  cursor: pointer;
+}
+.tabs button:hover {
+  color: #3d3950;
+}
+.tabs button[aria-selected="true"] {
+  border-color: #d9532f;
+  color: #d9532f;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 42%);
+  gap: 1.6rem;
+  min-height: 32rem;
+}
+.panel {
+  padding-top: 0.75rem;
+}
+.kicker {
+  margin-bottom: 0.95rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d9532f;
+}
+.panel h3 {
+  margin-bottom: 1.25rem;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.21;
+  letter-spacing: -0.04em;
+}
+.summary {
+  font-size: 0.9375rem;
+  line-height: 1.85;
+  color: #3d3950;
+}
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 1.6rem 0 1.9rem;
+}
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #3d3950;
+}
+.points svg {
+  margin-top: 0.25rem;
+  color: #2fd6a6;
+}
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1.1rem 0;
+}
+.answer {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.875rem 0.75rem;
+  border: 1px solid rgb(22 20 31 / 0.09);
+  border-radius: 0.55rem;
+  background: #fff;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  text-align: left;
+  color: #3d3950;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.answer:hover {
+  border-color: #d2cede;
+  background: #f7f6fa;
+}
+.radio {
+  flex-shrink: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-top: 0.3rem;
+  border: 1px solid #6b6780;
+  border-radius: 50%;
+}
+.correct {
+  border-color: #2fd6a6;
+  background: #e2f7ef;
+  color: #121731;
+}
+.correct .radio {
+  border-color: #12855f;
+  background: #12855f;
+  box-shadow: inset 0 0 0 3px #e2f7ef;
+}
+.incorrect {
+  border-color: #d9a06a;
+  background: #fbf0e6;
+  color: #7a3f12;
+}
+.incorrect .radio {
+  border-color: #c9773c;
+  background: #c9773c;
+  box-shadow: inset 0 0 0 3px #fbf0e6;
+}
+.feedback {
+  margin: 0.6rem 0 1rem;
+  padding: 0.875rem;
+  border: 1px solid rgb(232 96 60 / 0.15);
+  border-radius: 0.45rem;
+  background: #f4f2f8;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: #16141f;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.chip {
+  padding: 0.625rem 0.8rem;
+  border: 1px solid #e7e4ee;
+  border-radius: 0.4rem;
+  background: #fff;
+  font-size: 0.8125rem;
+  color: #3d3950;
+  cursor: pointer;
+}
+.chip:hover,
+.chip[aria-pressed="true"] {
+  border-color: #d9532f;
+  background: #fff0e8;
+  color: #d9532f;
+}
+.coach {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding: 1rem;
+  border: 1px solid rgb(47 214 166 / 0.25);
+  border-radius: 0.5rem;
+  background: #fff4ee;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: #121731;
+}
+.coach svg {
+  margin-top: 0.2rem;
+  color: #12855f;
+}
+.disclosure {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: #6b6780;
+}
+.button {
+  min-height: 2.9rem;
+  margin-top: 0.25rem;
+}
+
+/* The learning canvas: an animated picture of the lesson (lesson-scene.tsx) */
+.canvas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 32rem;
+  border: 1px solid #ffffff0c;
+  border-radius: 0.875rem;
+  background: #0d1020;
+}
+.canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0d102099, transparent 22%, transparent 62%, #0f0d22f0 100%);
+}
+.canvasTop {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.canvasLabel {
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #aaa5c0;
+}
+.canvasMode {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #fff4ee;
+}
+.canvasLine {
+  position: absolute;
+  right: 1rem;
+  bottom: 8.75rem;
+  left: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  text-align: center;
+  color: #f3e6df;
+}
+.canvasBottom {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  left: 1.1rem;
+}
+.stages {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ffffff18;
+  font-size: 0.625rem;
+  color: #7d7892;
+}
+.stages span {
+  position: relative;
+}
+.stages .current {
+  color: #ffc2a6;
+}
+.stages .current::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1.05rem;
+  left: 0;
+  height: 2px;
+  background: #ffc2a6;
+}
+.listen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 0.45rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.45rem;
+  background: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(12px);
+  font-size: 0.75rem;
+  color: #fff4ee;
+  cursor: pointer;
+}
+.listen:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.listen svg {
+  color: #ffc2a6;
+}
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 100;
+  max-width: 90%;
+  padding: 0.95rem 1.5rem;
+  border: 1px solid #16141f;
+  border-radius: 0.625rem;
+  background: #16141f;
+  font-size: 0.8125rem;
+  color: #fff;
+  translate: -50% 0;
+}
+
+@media (width < 1150px) {
+  .layout {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+  .main {
+    padding: 0 1.25rem 1.25rem;
+  }
+  .body {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 40%);
+    gap: 1.25rem;
+  }
+  .panel h3 {
+    font-size: 1.8rem;
+  }
+}
+@media (width < 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    display: none;
+  }
+  .picker {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0.95rem 1.6rem 0;
+    font-size: 0.75rem;
+    color: #6b6780;
+  }
+  .picker select {
+    width: 13.5rem;
+    margin-left: auto;
+    padding: 0.625rem 2rem 0.625rem 0.75rem;
+    border: 1px solid #d2cede;
+    border-radius: 0.4rem;
+    background: #fff;
+    font-size: 0.8125rem;
+    color: #16141f;
+  }
+  .body {
+    grid-template-columns: minmax(0, 1fr) 40%;
+  }
+}
+@media (width < 650px) {
+  .studio {
+    border-radius: 0.95rem;
+  }
+  .top {
+    padding: 1rem;
+  }
+  .meta {
+    display: none;
+  }
+  .avatar {
+    margin-left: auto;
+  }
+  .picker {
+    padding: 0.95rem 1rem 0;
+  }
+  .picker select {
+    width: 11rem;
+  }
+  .main {
+    padding: 0 1rem 1.25rem;
+  }
+  .tabs {
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .tabs button {
+    padding: 1.1rem 0 0.875rem;
+    font-size: 0.75rem;
+  }
+  .body {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1.25rem;
+    min-height: 0;
+  }
+  .canvas {
+    height: 24rem;
+    min-height: 24rem;
+    border-radius: 0.625rem;
+  }
+  .canvasLine {
+    display: none;
+    font-size: 0.625rem;
+  }
+  .listen {
+    padding: 0.55rem;
+    font-size: 0.6875rem;
+  }
+  .panel h3 {
+    font-size: 1.9rem;
+  }
+}

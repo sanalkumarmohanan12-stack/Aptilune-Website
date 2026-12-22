@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+/*
+ * Dark, warm and colourful, taken straight from the logo: a deep navy night with the sunset-coral
+ * moon, the mint-to-teal path and the gold star all used boldly, often together in gradients.
+ * One geometric sans (Plus Jakarta Sans). Soft 3D clay illustrations sit on bright pastel panels.
+ */
+@theme {
+  --color-canvas: #0d1020; /* the night */
+  --color-tint: #121631; /* slightly lifted sections */
+  --color-surface: #191e3d; /* cards */
+  --color-ink: #fbf7f3; /* warm white text */
+  --color-muted: #b6b8cf;
+  --color-line: #282e55;
+  --color-field: #3b4274;
+  --color-brand: #ff7a52; /* coral: main buttons */
+  --color-brand-strong: #ff8a64;
+  --color-brand-deep: #c8452c; /* the solid edge under buttons */
+  --color-brand-soft: #3a2130;
+  --color-brand-text: #ff9d7a; /* coral that reads on the dark */
+  --color-on-brand: #1a0c06; /* text on coral */
+  --color-coral: #ff7a52;
+  --color-peach: #ffc2a6;
+  --color-accent: #ff7a52;
+  --color-violet: #ff7a52;
+  --color-lavender: #ffc2a6;
+  --color-lime: #ffc2a6;
+  --color-meter: #2fd6a6; /* progress */
+  --color-mint: #5ee8bf; /* mint that reads on the dark */
+  --color-mint-bright: #2fd6a6;
+  --color-mint-soft: #10362f;
+  --color-teal: #14c8b8;
+  --color-glow: #ff9d7a;
+  --color-star: #f6b23a;
+  --color-star-ink: #ffd27a;
+  --color-star-soft: #3a2d14;
+  --color-moon: #ff7a52;
+  --color-night: #0d1020;
+  --color-focus: #ffc2a6;
+  --color-field-bg: #121631;
+  --color-danger: #ff6b6b;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-jakarta);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7.5rem;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+  ::selection {
+    background: #c8452c;
+    color: #fff;
+  }
+  .inverse {
+    --color-ink: #ffffff;
+    --color-muted: #cfc8f2;
+    --color-line: rgb(255 255 255 / 0.16);
+    --color-surface: #2a2560;
+    --color-brand-soft: rgb(255 255 255 / 0.12);
+    background: var(--color-night);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance font-display;
+    letter-spacing: -0.02em;
+  }
+  p {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+}
+
+@media (width >= 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (width >= 2400px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply w-full px-5 sm:px-8 lg:px-[3vw];
+  }
+  /* The main button: chunky violet, with a solid edge underneath that presses in. */
+  .btn {
+    @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-brand px-7 font-bold text-on-brand transition-[translate,box-shadow,background-color,transform] duration-150 hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 0 4px 0 var(--color-brand-deep);
+  }
+  .btn:active {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 var(--color-brand-deep);
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border-2 border-line bg-surface px-7 font-bold text-ink transition-[translate,box-shadow,border-color,transform] duration-150 hover:border-field;
+    box-shadow: 0 4px 0 var(--color-line);
+  }
+  .btn-quiet:active {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+  .kicker {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-text;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-xl border-2 border-line bg-field-bg px-4 text-ink placeholder:text-muted;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .field:focus {
+    border-color: var(--color-brand);
+    outline: none;
+    box-shadow: 0 0 0 4px rgb(255 122 82 / 0.25);
+  }
+  /* A highlighted word in a headline. */
+  .em {
+    color: var(--color-brand-text);
+  }
+  /* A headline word painted with the logo's sunset: coral into gold. */
+  .sunset-text {
+    background: linear-gradient(100deg, #ff6a4a 0%, #ff9d5c 45%, #f6c445 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* The logo's path: mint into teal. */
+  .path-text {
+    background: linear-gradient(100deg, #7ff0c8 0%, #2fd6a6 45%, #14c8b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow-text {
+    color: var(--color-brand-text);
+  }
+  .glass {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+}
+
+/* Clay objects drift gently, each at its own pace. */
+.float {
+  animation: float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes float {
+  from {
+    translate: 0 -8px;
+    rotate: calc(var(--tilt, 0deg) - 2deg);
+  }
+  to {
+    translate: 0 10px;
+    rotate: calc(var(--tilt, 0deg) + 2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}
+
+/*
+ * The animated scenes (components/home). They hold still until they come into view. Every animation
+ * starts from a hidden or earlier state and ends on the scene's resting state, so with motion off or
+ * reduced, people see the finished picture.
+ */
+.scene-idle,
+.scene-idle * {
+  animation-play-state: paused !important;
+}
+.twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene * {
+    animation: none !important;
+  }
+}
+
+/* The visitor can pause decorative motion from the bar at the top (components/motion-toggle.tsx). */
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation: none !important;
+}
+
+/* Sections rise gently into place as they scroll into view (components/reveal.tsx). */
+[data-reveal="pending"] {
+  opacity: 0;
+  translate: 0 28px;
+}
+[data-reveal] {
+  transition:
+    opacity 0.7s ease,
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* From one page to the next: the old one fades, and the new one rises into place. */
+::view-transition-old(.page-out) {
+  animation: fade-out 0.2s ease-out both;
+}
+::view-transition-new(.page-in) {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.06s both;
+}
+::view-transition-group(site-bar) {
+  z-index: 100;
+  animation: none;
+}
+::view-transition-old(site-bar) {
+  display: none;
+}
+::view-transition-new(site-bar) {
+  animation: none;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(8px);
+  }
+}
+
+.motion-paused [data-reveal] {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- The logo emblem, in 3D (components/logo.tsx) ---------- */
+
+.logo-emblem {
+  position: relative;
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  flex-shrink: 0;
+  transition: translate 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+  filter: drop-shadow(0 0.12em 0.1em rgb(0 0 0 / 0.5));
+}
+.logo:hover .logo-emblem {
+  translate: 0 -0.05em;
+}
+.logo-emblem img,
+.logo-gloss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* The extruded edge: each copy sits a little lower, right and darker than the one in front. */
+.logo-layer {
+  translate: 0 calc(var(--d) * 0.016em);
+  filter: brightness(calc(0.72 - var(--d) * 0.08)) saturate(1.3);
+}
+/* A soft light from the top left, only where the emblem is. */
+.logo-gloss {
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  background:
+    radial-gradient(55% 40% at 28% 16%, rgb(255 255 255 / 0.6), transparent 70%),
+    linear-gradient(165deg, rgb(255 255 255 / 0.2), transparent 50%, rgb(0 0 0 / 0.15));
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-emblem {
+    transition: none;
+  }
+}
+
+/* ---------- Motion (components/motion) ---------- */
+
+/* Words: headlines rise into place one word after another. */
+.word {
+  display: inline-block;
+}
+[data-reveal] .word,
+.word-now {
+  opacity: 0;
+  translate: 0 0.45em;
+  filter: blur(6px);
+}
+[data-reveal="shown"] .word,
+.word-now {
+  animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms + var(--delay, 0s)) forwards;
+}
+@keyframes word-in {
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+
+/* Interactions: the light that follows the pointer, shining only on the dark parts of the page. */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(28rem circle at var(--cx, 50%) var(--cy, 50%), rgb(255 122 82 / 0.13), transparent 70%);
+  mix-blend-mode: screen;
+  transition: opacity 0.6s;
+}
+[data-pointer] .cursor-glow {
+  opacity: 1;
+}
+
+/* Cards lean towards the pointer, and swing up into place when they first appear. */
+[data-tilt] {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.7s ease,
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s;
+  transition-delay: 0s, var(--delay, 0s), var(--delay, 0s), 0s;
+}
+[data-tilt][data-reveal="pending"] {
+  --rx: 18deg;
+  translate: 0 60px;
+}
+[data-tilt][data-reveal="shown"] {
+  transition-delay: var(--delay, 0s), var(--delay, 0s), var(--delay, 0s), 0s;
+}
+
+/* Buttons lean a little after the pointer. */
+.btn,
+.btn-quiet {
+  transform: translate(var(--px, 0px), var(--py, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] .word,
+  .word-now {
+    opacity: 1;
+    translate: none;
+    filter: none;
+    animation: none;
+  }
+  [data-tilt] {
+    transform: none;
+  }
+  .cursor-glow {
+    display: none;
+  }
+}
+
+/* Tilting cards keep these transitions even where a card sets its own (page.module.css). */
+[data-tilt][data-reveal] {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.7s ease,
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s;
+  transition-delay: var(--delay, 0s);
+}
+[data-tilt][data-reveal]:hover {
+  transition-delay: 0s;
+  transition-duration: 0.3s;
+}
