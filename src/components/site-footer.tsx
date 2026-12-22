@@ -33,7 +33,7 @@ const COLUMNS = [
 /** The foot of every page: what the product is and where to go next. */
 export function SiteFooter() {
   return (
-    <footer className="bg-tint pt-16 pb-8">
+    <footer className="block-navy pt-16 pb-8">
       <div className="wrap">
         <div className="grid gap-12 pb-14 lg:grid-cols-[1.2fr_2fr]">
           <div className="max-w-sm">

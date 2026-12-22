@@ -35,7 +35,7 @@ export default function HomePage() {
 
 function Hero() {
   return (
-    <section className={s.heroPremium} data-guide="hero">
+    <section className={`${s.heroPremium} block-blue`} data-guide="hero">
       <HeroStage />
       <div className={`wrap ${s.heroInner}`}>
         <div className={s.heroLead}>
@@ -154,7 +154,7 @@ function Features() {
               className={`${s.feature} ${s[f.tone]} ${"wide" in f && f.wide ? s.featureWide : ""}`}
             >
               <div className={s.featureArt}>
-                <LineArt shapes={[f.art]} size={0.4} className={s.featureCanvas} />
+                <LineArt shapes={[f.art]} size={0.4} ink={f.tone === "gold" ? "dark" : "light"} accent={f.tone === "gold" ? "255,77,79" : undefined} className={s.featureCanvas} />
               </div>
               <div className={s.featureText}>
                 <h3>{f.title}</h3>
@@ -224,7 +224,7 @@ function Yours() {
 
 function Trust() {
   return (
-    <section className={`${s.section} ${s.trust}`} data-guide="trust">
+    <section className={`${s.section} ${s.trust} block-yellow`} data-guide="trust">
       <div className="wrap">
         <Head title={TRUST.title} />
         <ul className={s.trustGrid}>
@@ -245,7 +245,7 @@ function Trust() {
 
 function Demo() {
   return (
-    <section id="demo" className={`${s.section} ${s.demo}`} data-guide="demo">
+    <section id="demo" className={`${s.section} ${s.demo} block-red`} data-guide="demo">
       <div className={`wrap ${s.demoGrid}`}>
         <div>
           <Head title={DEMO.title} text={DEMO.text} stacked />
@@ -253,7 +253,7 @@ function Demo() {
             <LineArt shapes={["globe", "cards"]} size={0.36} className={s.featureCanvas} />
           </div>
         </div>
-        <Reveal className={s.formCard}>
+        <Reveal className={`${s.formCard} on-light`}>
           <DemoForm tourUrl={TOUR_URL} />
         </Reveal>
       </div>

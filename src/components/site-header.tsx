@@ -41,7 +41,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
     <header
       style={{ viewTransitionName: "site-bar" }}
       className={`fixed inset-x-0 top-0 z-50 text-ink transition-[background-color,box-shadow] duration-300 ${
-        solid ? "bg-canvas/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-lg" : ""
+        solid ? "bg-canvas/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-lg" : "bg-canvas"
       }`}
     >
       <div className="flex h-28 wrap items-center justify-between gap-6">
@@ -74,7 +74,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
       </div>
       {open && (
         <nav id="site-menu" aria-label="Sections" className="wrap pb-6 lg:hidden">
-          <div className="rounded-3xl border-2 border-line bg-surface p-3 shadow-xl shadow-black/40">
+          <div className="rounded-3xl border-2 border-line bg-surface p-3 shadow-xl shadow-black/10">
             <ul className="grid gap-1">
               {NAV.map((n) => (
                 <li key={n.href}>

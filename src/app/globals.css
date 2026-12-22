@@ -1,44 +1,49 @@
 @import "tailwindcss";
 
 /*
- * Dark, warm and colourful, taken straight from the logo: a deep navy night with the sunset-coral
- * moon, the mint-to-teal path and the gold star all used boldly, often together in gradients.
- * One geometric sans (Plus Jakarta Sans). Soft 3D clay illustrations sit on bright pastel panels.
+ * Bright and confident, like the big brands: a white page where each part of the story takes its
+ * own bold colour block (blue, red, yellow, green, with a deep navy for night). Royal blue leads:
+ * buttons, links and painted headline words. One geometric sans (Plus Jakarta Sans).
  */
 @theme {
-  --color-canvas: #0d1020; /* the night */
-  --color-tint: #121631; /* slightly lifted sections */
-  --color-surface: #191e3d; /* cards */
-  --color-ink: #fbf7f3; /* warm white text */
-  --color-muted: #b6b8cf;
-  --color-line: #282e55;
-  --color-field: #3b4274;
-  --color-brand: #ff7a52; /* coral: main buttons */
-  --color-brand-strong: #ff8a64;
-  --color-brand-deep: #c8452c; /* the solid edge under buttons */
-  --color-brand-soft: #3a2130;
-  --color-brand-text: #ff9d7a; /* coral that reads on the dark */
-  --color-on-brand: #1a0c06; /* text on coral */
-  --color-coral: #ff7a52;
-  --color-peach: #ffc2a6;
-  --color-accent: #ff7a52;
-  --color-violet: #ff7a52;
-  --color-lavender: #ffc2a6;
-  --color-lime: #ffc2a6;
-  --color-meter: #2fd6a6; /* progress */
-  --color-mint: #5ee8bf; /* mint that reads on the dark */
-  --color-mint-bright: #2fd6a6;
-  --color-mint-soft: #10362f;
-  --color-teal: #14c8b8;
-  --color-glow: #ff9d7a;
-  --color-star: #f6b23a;
-  --color-star-ink: #ffd27a;
-  --color-star-soft: #3a2d14;
-  --color-moon: #ff7a52;
-  --color-night: #0d1020;
-  --color-focus: #ffc2a6;
-  --color-field-bg: #121631;
-  --color-danger: #ff6b6b;
+  --color-canvas: #ffffff;
+  --color-tint: #f4f6fb; /* lifted sections */
+  --color-surface: #ffffff; /* cards */
+  --color-ink: #0b1230;
+  --color-muted: #4b5370;
+  --color-line: #e3e7f0;
+  --color-field: #c6cde0;
+  --color-brand: #2f5bff; /* royal blue: main buttons */
+  --color-brand-strong: #4a70ff;
+  --color-brand-deep: #1c3fd6; /* the solid edge under buttons */
+  --color-brand-soft: #e8eeff;
+  --color-brand-text: #2f5bff;
+  --color-on-brand: #ffffff;
+  --color-blue: #2f5bff;
+  --color-red: #ff4d4f;
+  --color-yellow: #ffc531;
+  --color-green: #16c47f;
+  --color-navy: #0b1230;
+  --color-coral: #ff4d4f;
+  --color-peach: #ffd9d9;
+  --color-accent: #ff4d4f;
+  --color-violet: #2f5bff;
+  --color-lavender: #e8eeff;
+  --color-lime: #16c47f;
+  --color-meter: #16c47f; /* progress */
+  --color-mint: #0e9f67; /* green that reads on white */
+  --color-mint-bright: #16c47f;
+  --color-mint-soft: #ddf7ec;
+  --color-teal: #2f5bff;
+  --color-glow: #2f5bff;
+  --color-star: #ffc531;
+  --color-star-ink: #a86a00;
+  --color-star-soft: #fff4d6;
+  --color-moon: #ff4d4f;
+  --color-night: #0b1230;
+  --color-focus: #2f5bff;
+  --color-field-bg: #ffffff;
+  --color-danger: #e5484d;
 }
 
 @theme inline {
@@ -50,14 +55,14 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 7.5rem;
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     @apply bg-canvas font-sans text-ink;
   }
   ::selection {
-    background: #c8452c;
-    color: #fff;
+    background: #ffc531;
+    color: #0b1230;
   }
   .inverse {
     --color-ink: #ffffff;
@@ -126,19 +131,18 @@
   .field:focus {
     border-color: var(--color-brand);
     outline: none;
-    box-shadow: 0 0 0 4px rgb(255 122 82 / 0.25);
+    box-shadow: 0 0 0 4px rgb(47 91 255 / 0.2);
   }
   /* A highlighted word in a headline. */
   .em {
     color: var(--color-brand-text);
   }
-  /* A headline word painted with the logo's sunset: coral into gold. */
-  /* Painted words: one soft coral, the site's only accent. */
+  /* Painted headline words: royal blue, or red for a second colour. */
   .sunset-text {
-    color: #ff9d7a;
+    color: var(--color-brand-text);
   }
   .path-text {
-    color: #ff9d7a;
+    color: var(--color-red);
   }
   .glow-text {
     color: var(--color-brand-text);
@@ -147,6 +151,73 @@
     background: var(--color-surface);
     border: 1px solid var(--color-line);
   }
+}
+
+/*
+ * Colour blocks: a section painted in one bold colour. Everything inside reads its colours from the
+ * tokens, so text, lines and cards follow. .on-light puts a white card back to normal inside one.
+ */
+.block-blue,
+.block-red,
+.block-green,
+.block-navy {
+  --color-ink: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.84);
+  --color-line: rgb(255 255 255 / 0.28);
+  --color-surface: rgb(255 255 255 / 0.12);
+  --color-brand-text: #ffc531;
+  --color-red: #ffc531;
+  color: var(--color-ink);
+}
+.block-blue {
+  background: #2f5bff;
+}
+.block-red {
+  background: #ff4d4f;
+}
+.block-green {
+  background: #10b574;
+}
+.block-navy {
+  background: #0b1230;
+}
+.block-yellow {
+  --color-ink: #0b1230;
+  --color-muted: #3d3a2c;
+  --color-line: rgb(11 18 48 / 0.16);
+  --color-surface: rgb(255 255 255 / 0.55);
+  --color-brand-text: #0b1230;
+  --color-red: #d92d2f;
+  background: #ffc531;
+  color: var(--color-ink);
+}
+.on-light {
+  --color-ink: #0b1230;
+  --color-muted: #4b5370;
+  --color-line: #e3e7f0;
+  --color-surface: #ffffff;
+  --color-brand-text: #2f5bff;
+  --color-red: #ff4d4f;
+  color: var(--color-ink);
+}
+/* Buttons on a colour block: white, with the block's text colour. */
+:is(.block-blue, .block-red, .block-green, .block-navy) .btn {
+  background: #ffffff;
+  color: #0b1230;
+  box-shadow: 0 4px 0 rgb(11 18 48 / 0.25);
+}
+:is(.block-blue, .block-red, .block-green, .block-navy) .btn-quiet {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.55);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* A white card inside a colour block keeps the normal blue button. */
+:is(.block-blue, .block-red, .block-green, .block-navy) .on-light .btn {
+  background: var(--color-brand);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--color-brand-deep);
 }
 
 /* Clay objects drift gently, each at its own pace. */
@@ -279,7 +350,7 @@
   height: 1.4em;
   flex-shrink: 0;
   transition: translate 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
-  filter: drop-shadow(0 0.12em 0.1em rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 0.1em 0.08em rgb(11 18 48 / 0.22));
 }
 .logo:hover .logo-emblem {
   translate: 0 -0.05em;
@@ -344,8 +415,8 @@
   z-index: 40;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(28rem circle at var(--cx, 50%) var(--cy, 50%), rgb(255 122 82 / 0.13), transparent 70%);
-  mix-blend-mode: screen;
+  background: radial-gradient(28rem circle at var(--cx, 50%) var(--cy, 50%), rgb(47 91 255 / 0.06), transparent 70%);
+  mix-blend-mode: multiply;
   transition: opacity 0.6s;
 }
 [data-pointer] .cursor-glow {
@@ -418,7 +489,7 @@
     z-index: 60;
     display: block;
     height: 3px;
-    background: #ff9d7a;
+    background: linear-gradient(90deg, #2f5bff, #ff4d4f, #ffc531, #16c47f);
     transform-origin: 0 50%;
     animation: read-progress linear both;
     animation-timeline: scroll(root);

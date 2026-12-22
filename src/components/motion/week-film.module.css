@@ -27,35 +27,22 @@
 .sky[data-on] {
   opacity: 1;
 }
+/* One bold colour per day: Monday blue, Tuesday red, Wednesday yellow, the navy of 2 am, and a
+   green Friday for twelve green ticks. */
 .sky[data-sky="mon"] {
-  /* dawn */
-  background:
-    radial-gradient(70% 55% at 30% 100%, rgb(255 140 110 / 0.35), transparent 70%),
-    linear-gradient(180deg, #121630 0%, #2a1d38 60%, #4a2a3a 100%);
+  background: radial-gradient(70% 60% at 25% 40%, rgb(255 255 255 / 0.14), transparent 70%), #2f5bff;
 }
 .sky[data-sky="tue"] {
-  /* full daylight, as bright as the night allows */
-  background:
-    radial-gradient(60% 50% at 70% 10%, rgb(255 230 205 / 0.18), transparent 70%),
-    linear-gradient(180deg, #1f2b58 0%, #263566 55%, #1a2348 100%);
+  background: radial-gradient(70% 60% at 25% 40%, rgb(255 255 255 / 0.14), transparent 70%), #ff4d4f;
 }
 .sky[data-sky="wed"] {
-  /* early morning commute */
-  background:
-    radial-gradient(70% 55% at 80% 90%, rgb(246 178 90 / 0.28), transparent 70%),
-    linear-gradient(180deg, #161b3a 0%, #2b2742 60%, #3d2f36 100%);
+  background: radial-gradient(70% 60% at 25% 40%, rgb(255 255 255 / 0.3), transparent 70%), #ffc531;
 }
 .sky[data-sky="thu"] {
-  /* 2 am */
-  background:
-    radial-gradient(40% 35% at 28% 62%, rgb(255 190 140 / 0.12), transparent 70%),
-    linear-gradient(180deg, #05060f 0%, #090b18 60%, #0d1020 100%);
+  background: radial-gradient(60% 50% at 25% 50%, rgb(47 91 255 / 0.25), transparent 70%), #0b1230;
 }
 .sky[data-sky="fri"] {
-  /* golden Friday */
-  background:
-    radial-gradient(80% 60% at 50% 110%, rgb(255 170 90 / 0.45), transparent 70%),
-    linear-gradient(180deg, #1c1a3a 0%, #4a2a3a 55%, #8a4a36 100%);
+  background: radial-gradient(70% 60% at 25% 40%, rgb(255 255 255 / 0.16), transparent 70%), #10b574;
 }
 .stars {
   position: absolute;
@@ -114,7 +101,7 @@
   letter-spacing: -0.06em;
   text-transform: uppercase;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.055);
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.18);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -136,9 +123,8 @@
   object-fit: cover;
   border-radius: 1.5rem;
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.1),
-    0 40px 90px -30px rgb(0 0 0 / 0.8),
-    0 0 80px -20px rgb(255 122 82 / 0.25);
+    0 0 0 6px rgb(255 255 255 / 0.9),
+    0 40px 80px -30px rgb(11 18 48 / 0.55);
   translate: 0 30px;
   scale: 0.94;
   opacity: 0.35;
@@ -171,8 +157,8 @@
 .when strong {
   padding: 0.25rem 0.75rem;
   border-radius: 2rem;
-  background: #ff9d7a;
-  color: #1a0c06;
+  background: #ffffff;
+  color: #0b1230;
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -187,7 +173,7 @@
 .text {
   font-size: 1.15rem;
   line-height: 1.6;
-  color: rgb(251 247 243 / 0.78);
+  color: rgb(255 255 255 / 0.88);
 }
 .copy > * {
   opacity: 0;
@@ -207,12 +193,36 @@
   transition-delay: 0.16s;
 }
 
+/* Every day's words are white, except on yellow Wednesday, where they are navy. */
+.day {
+  color: #ffffff;
+}
+.day .when {
+  color: rgb(255 255 255 / 0.85);
+}
+.day[data-day="wed"],
+.day[data-day="wed"] .when,
+.day[data-day="wed"] .text {
+  color: #0b1230;
+}
+.day[data-day="wed"] .when strong {
+  background: #0b1230;
+  color: #ffc531;
+}
+.day[data-day="wed"] .giant {
+  -webkit-text-stroke-color: rgb(11 18 48 / 0.14);
+}
+
 /* Where we are in the week, along the bottom. */
 .progress {
   position: absolute;
   left: 50%;
   bottom: 1.5rem;
   z-index: 3;
+  padding: 0.5rem 0.9rem;
+  border-radius: 2rem;
+  background: rgb(11 18 48 / 0.35);
+  backdrop-filter: blur(8px);
   display: flex;
   gap: 0.4rem;
   translate: -50% 0;
@@ -244,7 +254,7 @@
 }
 .progress li[data-done]::before,
 .progress li[data-on]::before {
-  background: #ff9d7a;
+  background: #ffc531;
 }
 
 /* Phones, and less motion: the days simply stack, each in its own sky. */
@@ -274,11 +284,15 @@
     width: auto;
     height: auto;
     padding: 2.25rem 1.25rem 2.5rem;
-    border-top: 1px solid rgb(255 255 255 / 0.06);
   }
   .day:first-child {
     border-top: 0;
   }
+  .day[data-day="mon"] { background: #2f5bff; }
+  .day[data-day="tue"] { background: #ff4d4f; }
+  .day[data-day="wed"] { background: #ffc531; }
+  .day[data-day="thu"] { background: #0b1230; }
+  .day[data-day="fri"] { background: #10b574; }
   .giant {
     display: none;
   }

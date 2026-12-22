@@ -30,9 +30,8 @@
   object-position: 62% 40%;
   border-radius: 1.5rem;
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.1),
-    0 40px 90px -30px rgb(0 0 0 / 0.8),
-    0 0 80px -20px rgb(255 122 82 / 0.22);
+    0 0 0 1px rgb(11 18 48 / 0.06),
+    0 40px 80px -30px rgb(11 18 48 / 0.35);
   scale: calc(1.06 - min(1, var(--p) * 2) * 0.06);
 }
 .art {

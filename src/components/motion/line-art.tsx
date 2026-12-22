@@ -12,11 +12,17 @@ type Props = {
   hero?: boolean;
   /** Half the drawing's size as a share of the canvas's shorter side. */
   size?: number;
+  /** light: white lines with yellow highlights, for colour blocks; dark: navy ink with blue. */
+  ink?: "light" | "dark";
+  /** The highlight colour, as "r,g,b", when the default would not show (blue on a blue card). */
+  accent?: string;
   className?: string;
 };
 
-const CORAL = "255,157,122";
-const CREAM = "255,236,218";
+const INKS = {
+  light: { line: "255,255,255", accent: "255,197,49", halo: 0.16 },
+  dark: { line: "11,18,48", accent: "47,91,255", halo: 0.07 },
+};
 
 /**
  * Glowing 3D line art on a canvas. When it scrolls into view a swarm of sparks gathers into the
@@ -25,7 +31,7 @@ const CREAM = "255,236,218";
  * new shape, and it draws in again. A globe turns slowly. Paused off screen; still for people who
  * ask for less motion.
  */
-export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, className }: Props) {
+export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, ink = "light", accent, className }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const key = shapes.join(",");
 
@@ -34,6 +40,7 @@ export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, classN
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const names = key.split(",") as ShapeName[];
+    const LINE = INKS[ink].line, ACCENT = accent ?? INKS[ink].accent, HALO = INKS[ink].halo;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = matchMedia("(max-width: 700px)").matches;
     let seed = 11;
@@ -107,7 +114,7 @@ export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, classN
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = "source-over";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
@@ -132,8 +139,8 @@ export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, classN
 
       // a soft light behind
       const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.35);
-      glow.addColorStop(0, `rgba(${CORAL},${hero ? 0.13 : 0.09})`);
-      glow.addColorStop(1, `rgba(${CORAL},0)`);
+      glow.addColorStop(0, `rgba(${LINE},${hero ? 0.14 : 0.08})`);
+      glow.addColorStop(1, `rgba(${LINE},0)`);
       ctx.fillStyle = glow;
       ctx.fillRect(cx - R * 1.5, cy - R * 1.5, R * 3, R * 3);
 
@@ -141,7 +148,7 @@ export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, classN
       if (hero && round > 0.05) {
         ctx.lineWidth = 1;
         for (const [tilt, rr, al] of [[0.3, 1.34, 0.3], [-0.5, 1.18, 0.18]] as const) {
-          ctx.strokeStyle = `rgba(${CORAL},${al * round})`;
+          ctx.strokeStyle = `rgba(${ACCENT},${al * round * 1.6})`;
           ctx.beginPath();
           ctx.ellipse(cx, cy, R * rr, R * rr * 0.24, tilt, 0, Math.PI * 2);
           ctx.stroke();
@@ -157,7 +164,7 @@ export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, classN
           const f = Math.max(0, Math.min(1, (grow - start) / 0.45));
           if (f <= 0) return;
           const n = ln.p.length, upto = f * (n - 1);
-          const col = ln.accent ? CORAL : CREAM;
+          const col = ln.accent ? ACCENT : LINE;
           const lw = (ln.w ?? 1) * thick;
           const base = (ln.dim ? 0.5 : 0.95) * fade;
           let [px, py, pd] = project(...ln.p[0]);
@@ -167,7 +174,7 @@ export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, classN
             const [qx, qy, qd] = project(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
             // the far side of the globe is fainter
             const depth = s.round ? 0.18 + 0.82 * ((pd + qd) / 2) ** 1.4 : 1;
-            ctx.strokeStyle = `rgba(${CORAL},${0.11 * base * depth})`;
+            ctx.strokeStyle = `rgba(${col},${HALO * base * depth})`;
             ctx.lineWidth = lw * 6;
             ctx.beginPath();
             ctx.moveTo(px, py);
@@ -191,7 +198,7 @@ export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, classN
       for (let i = 0; i < N; i++) {
         const [X, Y, d] = project(...pos[i]);
         const tw = 0.6 + 0.4 * Math.sin(now * 0.003 + i * 1.7);
-        ctx.fillStyle = `rgba(${i % 9 === 0 ? CREAM : CORAL},${sparkle * tw * (0.35 + 0.65 * d)})`;
+        ctx.fillStyle = `rgba(${i % 3 === 0 ? ACCENT : LINE},${sparkle * tw * (0.35 + 0.65 * d)})`;
         const r = (hero ? 1.7 : 1.3) * (0.6 + d);
         ctx.fillRect(X - r / 2, Y - r / 2, r, r);
       }
@@ -204,7 +211,7 @@ export function LineArt({ shapes, hold = 3400, hero = false, size = 0.42, classN
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
     };
-  }, [key, hold, hero, size]);
+  }, [key, hold, hero, size, ink, accent]);
 
   return <canvas ref={ref} className={className} aria-hidden="true" />;
 }
