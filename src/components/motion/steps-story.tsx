@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { DayMoment } from "./day-moments";
 import s from "./steps-story.module.css";
 
-type Step = { image: string; title: string; text: string; tone: string };
+type Step = { label?: string; time?: string; image: string; title: string; text: string; tone: string };
 
 /**
- * "How it works" as a short story told while scrolling: the picture stays pinned on one side and
+ * The week (or any run of steps) told while scrolling: the picture stays pinned on one side and
  * changes as each step passes the middle of the screen, and a line fills as the story goes on. On
  * phones each step simply carries its own picture.
  */
@@ -29,7 +30,15 @@ export function StepsStory({ steps }: { steps: readonly Step[] }) {
   return (
     <div className={s.story} style={{ "--progress": (active + 1) / steps.length } as React.CSSProperties}>
       <div className={s.stage} aria-hidden="true">
-        <div className={s.glow} data-tone={steps[active].tone} />
+        {/* The light of the day: dawn on Monday, the dark of 2 am on Thursday, gold on Friday. */}
+        <div className={s.glow} data-day={key(steps[active], active)} />
+        <ol className={s.week}>
+          {steps.map((st, i) => (
+            <li key={st.title} data-on={i === active || undefined} data-done={i < active || undefined}>
+              {st.label ?? i + 1}
+            </li>
+          ))}
+        </ol>
         {steps.map((st, i) => (
           <Image
             key={st.image}
@@ -43,6 +52,13 @@ export function StepsStory({ steps }: { steps: readonly Step[] }) {
           />
         ))}
         <span className={s.floor} />
+        <div className={s.moments}>
+          {steps.map((st, i) => (
+            <div key={st.title} className={s.momentSlot}>
+              <DayMoment day={key(st, i)} on={i === active} />
+            </div>
+          ))}
+        </div>
       </div>
 
       <ol className={s.steps}>
@@ -60,13 +76,24 @@ export function StepsStory({ steps }: { steps: readonly Step[] }) {
             data-tone={st.tone}
             className={s.step}
           >
-            <span className={s.num}>{String(i + 1).padStart(2, "0")}</span>
+            <span className={s.when}>
+              <span className={s.num}>{st.label ?? String(i + 1).padStart(2, "0")}</span>
+              {st.time && <span className={s.time}>{st.time}</span>}
+            </span>
             <h3>{st.title}</h3>
             <p>{st.text}</p>
             <Image src={st.image} alt="" width={900} height={900} sizes="80vw" className={s.inlineArt} />
+            <div className={s.inlineMoment}>
+              <DayMoment day={key(st, i)} on={i <= active} />
+            </div>
           </li>
         ))}
       </ol>
     </div>
   );
+}
+
+/** The day a step stands for ("mon" to "fri"), which picks its light and its moment. */
+function key(st: Step, i: number) {
+  return (st.label ?? String(i)).toLowerCase();
 }

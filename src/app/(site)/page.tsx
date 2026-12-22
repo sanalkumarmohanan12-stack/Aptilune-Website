@@ -5,14 +5,13 @@ import { Studio } from "@/components/home/studio";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { BrandSwitch } from "@/components/home/brand-switch";
-import { CourseFilm } from "@/components/motion/course-film";
-import { HeroChat } from "@/components/motion/hero-chat";
+import { HeroStage } from "@/components/motion/hero-stage";
 import { RotatingWord } from "@/components/motion/rotating-word";
 import { ScrollLit } from "@/components/motion/scroll-lit";
-import { StepsStory } from "@/components/motion/steps-story";
+import { WeekFilm } from "@/components/motion/week-film";
 import { Words } from "@/components/motion/words";
 import { TOUR_URL } from "@/lib/brand";
-import { AUDIENCES, DEMO, EXAMPLES, FAQ, FEATURES, HERO, HOW, MANIFESTO, TRUST, TRY, YOURS } from "@/lib/content";
+import { AUDIENCES, DEMO, EXAMPLES, FAQ, FEATURES, HERO, HOW, MANIFESTO, SUNDAY, TRUST, TRY, YOURS } from "@/lib/content";
 import s from "./page.module.css";
 
 /** The home page: what Aptilune is, how it works, what it does, and a way to see it. */
@@ -34,79 +33,34 @@ export default function HomePage() {
   );
 }
 
-/* Clay objects that drift around the hero scene. Positions are percentages of the scene. */
-const FLOATERS = [
-  { src: "/art-v5/obj-card.webp", x: 5, y: 7, w: 21, dur: 7, delay: 0, tilt: -8 },
-  { src: "/art-v5/obj-check.webp", x: 33, y: 3, w: 11, dur: 5.5, delay: 0.8, tilt: 6 },
-  { src: "/art-v5/obj-star.webp", x: 80, y: 5, w: 12, dur: 6.5, delay: 0.3, tilt: 10 },
-  { src: "/art-v5/obj-moon.webp", x: 85, y: 33, w: 11, dur: 8, delay: 1.2, tilt: -12 },
-  { src: "/art-v5/obj-cap.webp", x: 3, y: 60, w: 13, dur: 7.5, delay: 0.5, tilt: -6 },
-];
-
 function Hero() {
   return (
-    <section className={s.hero} data-guide="hero">
-      <div className={s.glows} aria-hidden="true">
-        <i className={s.glowCoral} />
-        <i className={s.glowMint} />
-        <i className={s.glowGold} />
-      </div>
-      <div className={`wrap ${s.heroGrid}`}>
-        <div className={s.heroCopy}>
-          <h1 className={s.heroTitle}>
-            <Words text={HERO.title} now />{" "}
-            <span className={s.highlight}>
-              <RotatingWord words={HERO.rotate} className="sunset-text" />
-              <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M4 14C60 5 130 3 200 7s70 6 96 3" />
-              </svg>
-            </span>
+    <section className={s.heroPremium} data-guide="hero">
+      <HeroStage />
+      <div className={`wrap ${s.heroInner}`}>
+        <div className={s.heroLead}>
+          <p className={s.heroEyebrow}>
+            <span /> AI that teaches what your organisation knows
+          </p>
+          <h1 className={s.kinetic}>
+            {HERO.lines.map((line, i) => (
+              <span key={line} className={s.kLine}>
+                <span className={i === HERO.lines.length - 1 ? `${s.kInner} sunset-text` : s.kInner} style={{ "--i": i } as React.CSSProperties}>
+                  {line}
+                </span>
+              </span>
+            ))}
           </h1>
-          <p className={s.heroText}>{HERO.text}</p>
+          <p className={s.heroLeadText}>{HERO.text}</p>
           <div className={s.actions}>
             <Link href="/#demo" className="btn">
               {HERO.primary}
             </Link>
-            <Link href="/#try" className="btn-quiet">
+            <Link href="/#how" className="btn-quiet">
               <Icon name="play" className="size-4 text-mint" />
               {HERO.secondary}
             </Link>
           </div>
-        </div>
-
-        <div className={s.scene}>
-          <div className={s.blob} aria-hidden="true" />
-          <Image
-            src="/art-v5/hero-scene.webp"
-            alt="A learner on a beanbag with a laptop, smiling at Aptilune’s friendly AI tutor"
-            width={1400}
-            height={1001}
-            preload
-            sizes="(max-width: 1000px) 100vw, 55vw"
-            className={s.sceneImg}
-          />
-          {FLOATERS.map((f) => (
-            <Image
-              key={f.src}
-              src={f.src}
-              alt=""
-              width={400}
-              height={400}
-              sizes="12vw"
-              className={`float ${s.floater}`}
-              style={
-                {
-                  left: `${f.x}%`,
-                  top: `${f.y}%`,
-                  width: `${f.w}%`,
-                  "--dur": `${f.dur}s`,
-                  "--delay": `${-f.delay}s`,
-                  "--tilt": `${f.tilt}deg`,
-                } as React.CSSProperties
-              }
-            />
-          ))}
-          <HeroChat {...HERO.bubbles} />
         </div>
       </div>
     </section>
@@ -134,12 +88,15 @@ function Audiences() {
   );
 }
 
-/** Why Aptilune exists, told in one statement that lights up as it is scrolled through. */
+/** The prologue to the week: one statement that lights up as it is scrolled through. */
 function Manifesto() {
   return (
-    <section className={s.manifesto} aria-label="Why we built Aptilune">
+    <section className={s.manifesto} aria-label="Meet Daniel">
       <div className="wrap">
-        <ScrollLit text={MANIFESTO} />
+        <ScrollLit
+          text={MANIFESTO}
+          art={<Image src={SUNDAY.image} alt={SUNDAY.alt} width={1024} height={1024} sizes="34rem" />}
+        />
       </div>
     </section>
   );
@@ -150,14 +107,8 @@ function How() {
     <section id="how" className={s.how} data-guide="how">
       <div className="wrap">
         <Head title={HOW.title} text={HOW.text} paint="path-text" />
-        <StepsStory steps={HOW.steps} />
-        <Reveal className={s.filmWrap}>
-          <p className={s.filmCaption}>
-            <span className={s.filmLive} /> {HOW.film}
-          </p>
-          <CourseFilm />
-        </Reveal>
       </div>
+      <WeekFilm days={HOW.steps} />
     </section>
   );
 }
@@ -228,6 +179,9 @@ function Examples() {
               <div className={s.examplePhoto}>
                 <Image src={e.src} alt={e.alt} width={900} height={900} sizes="(max-width: 900px) 80vw, 26vw" className={s.exampleImg} />
                 <span className={s.exampleTag}>{e.tag}</span>
+                <span className={s.exampleLive}>
+                  <i /> {e.live}
+                </span>
               </div>
               <div className={s.exampleBody}>
                 <p className={s.exampleWhen}>{e.when}</p>

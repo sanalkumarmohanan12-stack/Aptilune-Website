@@ -14,6 +14,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
       </ViewTransition>
       <SiteFooter />
+      {/* How far down the story the reader is: a thin coral line along the top. */}
+      <div className="read-progress" aria-hidden="true" />
       <Interactions />
       <RobotGuide />
     </>

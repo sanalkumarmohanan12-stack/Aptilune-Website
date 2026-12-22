@@ -17,14 +17,14 @@ const POSES: Record<Pose, string> = {
 
 /** What the guide says beside each part of the page, keyed by the part's data-guide value. */
 const LINES: Record<string, { pose: Pose; say: string }> = {
-  hero: { pose: "wave", say: "Hi! I’m the tutor inside every Aptilune course." },
-  how: { pose: "point", say: "Blink and you’ll miss it. That PDF is already a course." },
+  hero: { pose: "wave", say: "Hi! I’m the AI teaching Daniel this week." },
+  how: { pose: "point", say: "Monday to Friday. It goes fast." },
   features: { pose: "think", say: "I only answer from your pages. Scout’s honour." },
-  examples: { pose: "read", say: "I’ve been to a loading bay at 6 am. Twice." },
+  examples: { pose: "read", say: "Same me. Very different Mondays." },
   try: { pose: "point", say: "Go on, get one wrong. I’ll explain it nicely." },
   yours: { pose: "wave", say: "New logo? I’ll wear it." },
   trust: { pose: "think", say: "Your content stays yours. I just read it." },
-  demo: { pose: "cheer", say: "Bring a document. I’ll do the rest!" },
+  demo: { pose: "cheer", say: "Bring a handbook. I’ll take it from there!" },
   faq: { pose: "read", say: "Ask me anything. Well, start with these." },
 };
 
@@ -63,7 +63,7 @@ export function RobotGuide() {
 
   // A new line pops up for each part, then settles after a few seconds.
   useEffect(() => {
-    const t = window.setTimeout(() => setQuietAt(at), 5200);
+    const t = window.setTimeout(() => setQuietAt(at), 3200);
     return () => window.clearTimeout(t);
   }, [at]);
 

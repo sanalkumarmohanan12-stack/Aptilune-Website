@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${PRODUCT} · The AI learning platform`,
     description: DESCRIPTION,
-    images: [{ url: "/art-v5/hero-scene.webp", width: 1400, height: 1001 }],
+    images: [{ url: "/art-v6/hero-scene.webp", width: 1400, height: 1029 }],
     type: "website",
   },
 };

@@ -6,9 +6,9 @@ import s from "./scroll-lit.module.css";
 /**
  * A statement that lights up word by word as it is scrolled through. The text stays pinned in the
  * middle of the screen while its tall section passes, and each word brightens in turn. Words wrapped
- * in *stars* are painted in the logo's colours. With less motion, it is simply shown lit.
+ * in *stars* are painted in the accent colour, and `art` (a picture) fades in beside the text. With less motion, it is simply shown lit.
  */
-export function ScrollLit({ text }: { text: string }) {
+export function ScrollLit({ text, art }: { text: string; art?: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,6 +41,7 @@ export function ScrollLit({ text }: { text: string }) {
   const words = text.split(" ");
   return (
     <div ref={ref} className={s.lit} style={{ "--n": words.length } as React.CSSProperties}>
+      <div className={s.pin}>
       <p className={s.text}>
         {words.map((w, i) => {
           const painted = w.startsWith("*");
@@ -54,6 +55,8 @@ export function ScrollLit({ text }: { text: string }) {
           );
         })}
       </p>
+      {art && <div className={s.art}>{art}</div>}
+      </div>
     </div>
   );
 }

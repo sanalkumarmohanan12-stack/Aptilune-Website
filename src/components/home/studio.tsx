@@ -113,9 +113,9 @@ export function Studio() {
             height={25}
             alt=""
           />
-          Learning studio
+          Lesson player
         </div>
-        <span className={s.meta}>Your space to explore</span>
+        <span className={s.meta}>Sample lessons</span>
         <span className={s.avatar}>You</span>
       </div>
 
@@ -136,7 +136,7 @@ export function Studio() {
 
       <div className={s.layout}>
         <aside className={s.sidebar}>
-          <p className={s.sidebarLabel}>Choose your next chapter</p>
+          <p className={s.sidebarLabel}>Pick a lesson</p>
           <div className={s.courses} role="group" aria-label="Sample lessons">
             {LESSONS.map((l) => (
               <button
@@ -155,7 +155,7 @@ export function Studio() {
             ))}
           </div>
           <div className={s.progress}>
-            <span>Your learning moment</span>
+            <span>Your progress</span>
             <div className={s.track}>
               <span style={{ width: `${progress}%` }} />
             </div>
@@ -163,7 +163,7 @@ export function Studio() {
           </div>
           <div className={s.foot}>
             <Icon name="book" className="size-4" />
-            One small step forward.
+            Two minutes, start to finish.
           </div>
         </aside>
 

@@ -37,7 +37,8 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      // Starts a little before it scrolls in, so nothing is still faded when it arrives.
+      { rootMargin: "0px 0px 12% 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();

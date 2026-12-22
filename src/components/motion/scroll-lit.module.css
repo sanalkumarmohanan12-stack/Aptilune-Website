@@ -1,14 +1,53 @@
 /* A tall section; the statement is pinned in its middle while the words light up. */
 .lit {
   --p: 0;
-  height: 230vh;
-  padding-top: 12vh;
+  height: 165vh;
+  padding-top: 8vh;
+}
+.pin {
+  position: sticky;
+  top: 18vh;
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+@media (width >= 1000px) {
+  .pin {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+.art {
+  position: relative;
+  opacity: clamp(0, calc(var(--p) * 4), 1);
+  translate: 0 calc((1 - min(1, var(--p) * 4)) * 30px);
+}
+.art img {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35));
+}
+.art::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  width: 60%;
+  height: 7%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(4 5 14 / 0.75), transparent);
+  z-index: -1;
+}
+@media (width < 1000px) {
+  .art {
+    display: none;
+  }
 }
 .text {
-  position: sticky;
-  top: 22vh;
   max-width: 64rem;
-  font-size: clamp(1.9rem, 4.4vw, 4rem);
+  font-size: clamp(1.9rem, 3.4vw, 3.5rem);
   font-weight: 800;
   line-height: 1.14;
   letter-spacing: -0.035em;
@@ -24,8 +63,12 @@
     height: auto;
     padding-block: 6rem;
   }
-  .text {
+  .pin {
     position: static;
+  }
+  .art {
+    opacity: 1;
+    translate: none;
   }
   .word {
     opacity: 1;

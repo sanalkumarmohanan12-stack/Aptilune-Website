@@ -1,0 +1,419 @@
+/* The hero's stage (hero-stage.tsx): the AI core, a glass product window and live notes. */
+
+.stage {
+  --mx: 0;
+  --my: 0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.core {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The product, in a glass window, leaning in 3D with the pointer. */
+.window {
+  position: absolute;
+  right: clamp(1.5rem, 5vw, 6rem);
+  bottom: clamp(2.5rem, 9vh, 7rem);
+  width: clamp(20rem, 28vw, 27rem);
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: rgb(18 22 48 / 0.62);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 0 0 1px rgb(255 255 255 / 0.09),
+    0 40px 80px -30px rgb(0 0 0 / 0.85),
+    0 0 80px -20px rgb(255 140 100 / 0.25);
+  font-size: 0.82rem;
+  transform: perspective(1400px) rotateY(calc(-14deg + var(--mx) * 5deg)) rotateX(calc(6deg - var(--my) * 4deg));
+  transform-origin: 100% 50%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: window-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.5s;
+}
+@keyframes window-in {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+}
+.lights {
+  display: flex;
+  gap: 0.35rem;
+}
+.lights i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+}
+.url {
+  flex: 1;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.72rem;
+  text-align: center;
+}
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.6rem 0.85rem 0;
+}
+.tabs span {
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  color: rgb(255 255 255 / 0.45);
+  font-weight: 600;
+  font-size: 0.74rem;
+  transition: background 0.3s, color 0.3s;
+}
+.tabs span[data-on] {
+  background: rgb(255 157 122 / 0.14);
+  color: #ffb79c;
+}
+.screen {
+  height: 15.5rem;
+  animation: screen-in 0.5s ease both;
+}
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(4px);
+  }
+}
+.pad {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.9);
+}
+.spin {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: 2px solid rgb(255 157 122 / 0.25);
+  border-top-color: #ff9d7a;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.meter {
+  height: 4px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.08);
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ff9d7a, #ffd0b5);
+  animation: fill 2.8s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.2s;
+}
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 0.72rem;
+}
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.found li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.85);
+  font-weight: 600;
+  opacity: 0;
+  animation: appear 0.4s ease forwards calc(0.6s + var(--i) * 0.45s);
+}
+.found li svg {
+  color: #ff9d7a;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.next {
+  color: rgb(255 255 255 / 0.5);
+  font-size: 0.75rem;
+  opacity: 0;
+  animation: appear 0.4s ease forwards 2.6s;
+}
+
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.voice small {
+  display: block;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 0.7rem;
+}
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #ffb79c, #e8573a);
+  color: #1a0c06;
+  font-weight: 800;
+  box-shadow: 0 0 0 0 rgb(255 157 122 / 0.5);
+  animation: speak 1.3s ease-out infinite;
+}
+@keyframes speak {
+  to {
+    box-shadow: 0 0 0 10px rgb(255 157 122 / 0);
+  }
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 1.5rem;
+  margin-left: auto;
+}
+.wave i {
+  width: 2px;
+  height: 25%;
+  border-radius: 2px;
+  background: #ff9d7a;
+  animation: talk 0.6s ease-in-out infinite alternate calc(var(--i) * -0.09s);
+}
+@keyframes talk {
+  to {
+    height: 100%;
+  }
+}
+.captions {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.captions span {
+  opacity: 0.18;
+  animation: lit 0.25s ease forwards calc(0.4s + var(--i) * 0.2s);
+}
+@keyframes lit {
+  to {
+    opacity: 1;
+  }
+}
+.progress {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: auto;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 0.72rem;
+}
+.progress i {
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.08);
+}
+.progress b {
+  display: block;
+  height: 100%;
+  width: 40%;
+  border-radius: inherit;
+  background: #ff9d7a;
+  animation: grow 3.6s linear forwards;
+}
+@keyframes grow {
+  to {
+    width: 60%;
+  }
+}
+
+.q,
+.a {
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.9rem;
+  line-height: 1.45;
+}
+.q {
+  justify-self: end;
+  max-width: 85%;
+  border-bottom-right-radius: 0.25rem;
+  background: #ff9d7a;
+  color: #1a0c06;
+  font-weight: 600;
+  animation: appear 0.4s ease both 0.3s;
+}
+.a {
+  max-width: 92%;
+  border-bottom-left-radius: 0.25rem;
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  opacity: 0;
+  animation: appear 0.45s ease forwards 1.3s;
+}
+.src {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: max-content;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.5rem;
+  background: rgb(255 157 122 / 0.14);
+  color: #ffb79c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0;
+  animation: appear 0.4s ease forwards 2s;
+}
+
+/* Notes from people, floating around the core. */
+.note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.45rem;
+  border-radius: 3rem;
+  background: rgb(18 22 48 / 0.6);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 20px 40px -20px rgb(0 0 0 / 0.8);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  translate: calc(var(--mx) * -10px) calc(var(--my) * -8px);
+  transition: translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation:
+    note-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both calc(1.2s + var(--i) * 0.5s),
+    drift 7s ease-in-out infinite calc(var(--i) * -2.3s);
+}
+.note strong {
+  font-weight: 700;
+}
+.note small {
+  display: block;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 0.7rem;
+}
+.face {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px rgb(255 157 122 / 0.5);
+}
+.note[data-at="a"] {
+  right: clamp(14rem, 24vw, 24rem);
+  top: 16%;
+}
+.note[data-at="b"] {
+  right: clamp(1rem, 3vw, 3rem);
+  top: 24%;
+}
+.note[data-at="c"] {
+  right: clamp(22rem, 33vw, 33rem);
+  bottom: 22%;
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes drift {
+  50% {
+    margin-top: -10px;
+  }
+}
+
+/* Phones: the stage sits under the headline, smaller. */
+@media (width < 1000px) {
+  .stage {
+    position: relative;
+    inset: auto;
+    height: 34rem;
+    margin-top: 1rem;
+  }
+  .window {
+    left: 50%;
+    right: auto;
+    bottom: 0;
+    width: min(92%, 24rem);
+    transform: translateX(-50%) perspective(1200px) rotateX(6deg);
+    transform-origin: 50% 100%;
+  }
+  .note[data-at="a"] {
+    right: auto;
+    left: 4%;
+    top: 4%;
+  }
+  .note[data-at="b"] {
+    right: 4%;
+    top: 22%;
+  }
+  .note[data-at="c"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .note,
+  .screen,
+  .screen * {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none;
+  }
+}

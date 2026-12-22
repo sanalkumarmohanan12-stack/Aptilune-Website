@@ -1,0 +1,317 @@
+/* The week as a sideways film strip (week-film.tsx). */
+
+.film {
+  --p: 0;
+  --stacked: 0;
+  position: relative;
+  height: calc(var(--n) * 110vh);
+}
+.viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* The skies: one per day, full screen, crossfading. */
+.skies {
+  position: absolute;
+  inset: 0;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.sky[data-on] {
+  opacity: 1;
+}
+.sky[data-sky="mon"] {
+  /* dawn */
+  background:
+    radial-gradient(70% 55% at 30% 100%, rgb(255 140 110 / 0.35), transparent 70%),
+    linear-gradient(180deg, #121630 0%, #2a1d38 60%, #4a2a3a 100%);
+}
+.sky[data-sky="tue"] {
+  /* full daylight, as bright as the night allows */
+  background:
+    radial-gradient(60% 50% at 70% 10%, rgb(255 230 205 / 0.18), transparent 70%),
+    linear-gradient(180deg, #1f2b58 0%, #263566 55%, #1a2348 100%);
+}
+.sky[data-sky="wed"] {
+  /* early morning commute */
+  background:
+    radial-gradient(70% 55% at 80% 90%, rgb(246 178 90 / 0.28), transparent 70%),
+    linear-gradient(180deg, #161b3a 0%, #2b2742 60%, #3d2f36 100%);
+}
+.sky[data-sky="thu"] {
+  /* 2 am */
+  background:
+    radial-gradient(40% 35% at 28% 62%, rgb(255 190 140 / 0.12), transparent 70%),
+    linear-gradient(180deg, #05060f 0%, #090b18 60%, #0d1020 100%);
+}
+.sky[data-sky="fri"] {
+  /* golden Friday */
+  background:
+    radial-gradient(80% 60% at 50% 110%, rgb(255 170 90 / 0.45), transparent 70%),
+    linear-gradient(180deg, #1c1a3a 0%, #4a2a3a 55%, #8a4a36 100%);
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 32%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 46% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 63% 26%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 38%, #fff, transparent),
+    radial-gradient(1px 1px at 8% 44%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 40%, #fff, transparent);
+  transition: opacity 1s ease;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+.stars[data-on] {
+  opacity: 0.7;
+}
+@keyframes twinkle {
+  to {
+    filter: brightness(0.6);
+  }
+}
+
+/* The strip: the days side by side, slid along by the scroll. */
+.track {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: calc(var(--n) * 100vw);
+  translate: calc(var(--p) * (var(--n) - 1) * -100vw) 0;
+  will-change: translate;
+}
+.day {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  width: 100vw;
+  height: 100%;
+  padding: 7rem clamp(1.5rem, 5vw, 6rem) 5rem;
+}
+
+/* The day's name, huge and outlined, behind the scene. */
+.giant {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  translate: -50% -50%;
+  font-size: clamp(10rem, 30vw, 30rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.13);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.art {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  max-height: 72vh;
+}
+.art img {
+  width: auto;
+  height: auto;
+  max-height: 66vh;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.45));
+  translate: 0 30px;
+  scale: 0.92;
+  opacity: 0.4;
+  transition:
+    translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s ease;
+}
+.day[data-on] .art img {
+  translate: 0 0;
+  scale: 1;
+  opacity: 1;
+}
+.art::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  z-index: -1;
+  width: 55%;
+  height: 7%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+}
+.when {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+.when strong {
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  background: #ff9d7a;
+  color: #1a0c06;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.copy h3 {
+  font-size: clamp(2.2rem, 4.2vw, 4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.text {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: rgb(251 247 243 / 0.78);
+}
+.copy > * {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.5s ease,
+    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.day[data-on] .copy > * {
+  opacity: 1;
+  translate: 0 0;
+}
+.day[data-on] .copy > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+.day[data-on] .copy > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+/* Where we are in the week, along the bottom. */
+.progress {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.4rem;
+  translate: -50% 0;
+}
+.progress li {
+  position: relative;
+  width: 4.5rem;
+  padding-top: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.4);
+  transition: color 0.4s;
+}
+.progress li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.15);
+  transition: background 0.4s;
+}
+.progress li[data-done],
+.progress li[data-on] {
+  color: var(--color-ink);
+}
+.progress li[data-done]::before,
+.progress li[data-on]::before {
+  background: #ff9d7a;
+}
+
+/* Phones, and less motion: the days simply stack, each in its own sky. */
+@media (width < 900px), (prefers-reduced-motion: reduce) {
+  .film {
+    --stacked: 1;
+    height: auto;
+  }
+  .viewport {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .skies,
+  .progress {
+    display: none;
+  }
+  .track {
+    flex-direction: column;
+    width: auto;
+    translate: none;
+  }
+  .day {
+    grid-template-columns: 1fr;
+    width: auto;
+    height: auto;
+    padding: 4rem 1.25rem;
+    overflow: hidden;
+  }
+  .day::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .day[data-day="mon"]::before { background: linear-gradient(180deg, #121630, #3a2238); }
+  .day[data-day="tue"]::before { background: linear-gradient(180deg, #1a2348, #263566); }
+  .day[data-day="wed"]::before { background: linear-gradient(180deg, #161b3a, #3d2f36); }
+  .day[data-day="thu"]::before { background: linear-gradient(180deg, #05060f, #0d1020); }
+  .day[data-day="fri"]::before { background: linear-gradient(180deg, #2a1d38, #8a4a36); }
+  .giant {
+    top: 3.5rem;
+    font-size: 9rem;
+    translate: -50% 0;
+  }
+  .art {
+    height: auto;
+    max-height: none;
+  }
+  .art img {
+    width: min(100%, 26rem);
+    height: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art img,
+  .copy > * {
+    opacity: 1;
+    translate: none;
+    scale: 1;
+    transition: none;
+  }
+}
