@@ -27,14 +27,14 @@ export function WeekFilm({ days }: { days: readonly Day[] }) {
       const span = Math.max(1, r.height - window.innerHeight);
       const p = Math.min(1, Math.max(0, -r.top / span));
       el.style.setProperty("--p", String(p));
-      // When the days stack (phones), the one nearest the middle of the screen is the active one.
+      // When the days stack (phones), a day becomes current once its top passes two-thirds of the
+      // way up the screen.
       const stacked = getComputedStyle(el).getPropertyValue("--stacked").trim() === "1";
       if (stacked) {
         const panels = [...el.querySelectorAll<HTMLElement>("[data-day]")];
-        const mid = window.innerHeight / 2;
         let best = 0;
         panels.forEach((d, i) => {
-          if (d.getBoundingClientRect().top < mid) best = i;
+          if (d.getBoundingClientRect().top < window.innerHeight * 0.66) best = i;
         });
         setActive(best);
       } else setActive(Math.round(p * (days.length - 1)));
@@ -72,7 +72,7 @@ export function WeekFilm({ days }: { days: readonly Day[] }) {
                   {d.label}
                 </span>
                 <div className={s.art}>
-                  <Image src={d.image} alt="" width={900} height={900} sizes="(max-width: 900px) 90vw, 44vw" />
+                  <Image src={d.image} alt="" width={1536} height={1024} sizes="(max-width: 900px) 92vw, 50vw" />
                 </div>
                 <div className={s.copy}>
                   <p className={s.when}>
@@ -80,7 +80,8 @@ export function WeekFilm({ days }: { days: readonly Day[] }) {
                   </p>
                   <h3>{d.title}</h3>
                   <p className={s.text}>{d.text}</p>
-                  <DayMoment day={key} on={i === active} />
+                  {/* a day's moment plays when it arrives and stays played */}
+                  <DayMoment day={key} on={i <= active} />
                 </div>
               </li>
             );

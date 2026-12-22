@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { AiCore } from "./ai-core";
+import { LineArt } from "./line-art";
 import s from "./hero-stage.module.css";
 
 /** The screens the app window cycles through, and how long each stays (ms). */
@@ -61,7 +61,7 @@ export function HeroStage() {
   const id = SCREENS[screen].id;
   return (
     <div ref={ref} className={s.stage}>
-      <AiCore className={s.core} />
+      <LineArt hero shapes={["globe", "book", "cards"]} className={s.core} />
 
       <div className={s.window} role="img" aria-label="The Aptilune app: reading a handbook, teaching a lesson and answering a question">
         <div className={s.chrome}>

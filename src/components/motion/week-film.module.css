@@ -114,7 +114,7 @@
   letter-spacing: -0.06em;
   text-transform: uppercase;
   color: transparent;
-  -webkit-text-stroke: 2px rgb(255 255 255 / 0.13);
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.055);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -127,37 +127,30 @@
   height: 100%;
   max-height: 72vh;
 }
+/* Each day is a real photograph, framed like a film still, with a slow push-in while it plays. */
 .art img {
-  width: auto;
+  width: 100%;
   height: auto;
-  max-height: 66vh;
-  max-width: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.45));
+  max-height: 64vh;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 40px 90px -30px rgb(0 0 0 / 0.8),
+    0 0 80px -20px rgb(255 122 82 / 0.25);
   translate: 0 30px;
-  scale: 0.92;
-  opacity: 0.4;
+  scale: 0.94;
+  opacity: 0.35;
   transition:
     translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
-    scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 1.6s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.6s ease;
 }
 .day[data-on] .art img {
   translate: 0 0;
   scale: 1;
   opacity: 1;
-}
-.art::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 2%;
-  z-index: -1;
-  width: 55%;
-  height: 7%;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
 }
 
 .copy {
@@ -274,36 +267,50 @@
     width: auto;
     translate: none;
   }
+  /* Each day is a compact chapter: the photo, then the time, the story and its live moment. */
   .day {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
     width: auto;
     height: auto;
-    padding: 4rem 1.25rem;
-    overflow: hidden;
+    padding: 2.25rem 1.25rem 2.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
   }
-  .day::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+  .day:first-child {
+    border-top: 0;
   }
-  .day[data-day="mon"]::before { background: linear-gradient(180deg, #121630, #3a2238); }
-  .day[data-day="tue"]::before { background: linear-gradient(180deg, #1a2348, #263566); }
-  .day[data-day="wed"]::before { background: linear-gradient(180deg, #161b3a, #3d2f36); }
-  .day[data-day="thu"]::before { background: linear-gradient(180deg, #05060f, #0d1020); }
-  .day[data-day="fri"]::before { background: linear-gradient(180deg, #2a1d38, #8a4a36); }
   .giant {
-    top: 3.5rem;
-    font-size: 9rem;
-    translate: -50% 0;
+    display: none;
   }
   .art {
     height: auto;
     max-height: none;
   }
-  .art img {
-    width: min(100%, 26rem);
+  .art img,
+  .day[data-on] .art img {
+    width: 100%;
     height: auto;
+    max-height: none;
+    border-radius: 1.1rem;
+    opacity: 1;
+    translate: none;
+    scale: 1;
+  }
+  .copy {
+    gap: 0.75rem;
+  }
+  .copy > * {
+    opacity: 1;
+    translate: none;
+  }
+  .copy h3 {
+    font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+  }
+  .text {
+    font-size: 1rem;
+  }
+  .when {
+    font-size: 0.95rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

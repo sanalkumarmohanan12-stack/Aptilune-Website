@@ -196,6 +196,8 @@
   .heroPremium {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;
+    min-height: auto;
   }
   .heroInner {
     min-height: auto;
@@ -357,7 +359,6 @@
 .floater,
 .stepImg,
 .featureImg,
-.exampleImg,
 .demoHelperImg {
   position: relative;
   z-index: 1;
@@ -389,9 +390,7 @@
   filter: blur(4px);
 }
 /* The same floor shadow under the pictures in the cards. */
-.stepArt::after,
-.featureArt::after,
-.examplePhoto::after {
+.stepArt::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -782,36 +781,54 @@
     padding-inline: 2rem;
   }
 }
-.feature {
+.feature,
+.trustItem {
   position: relative;
-  padding: 0.9rem;
-  border-radius: 2rem;
-  background:
-    linear-gradient(160deg, var(--tone-soft), transparent 60%),
-    var(--color-surface);
+  padding: 0.75rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012));
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--tone) 28%, transparent),
-    0 6px 0 var(--tone);
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
   transition:
-    translate 0.3s cubic-bezier(0.3, 0.7, 0.2, 1),
-    box-shadow 0.3s;
+    translate 0.4s cubic-bezier(0.3, 0.7, 0.2, 1),
+    box-shadow 0.4s;
 }
-.feature:hover {
-  translate: 0 -6px;
+.feature:hover,
+.trustItem:hover {
+  translate: 0 -4px;
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--tone) 60%, transparent),
-    0 6px 0 var(--tone),
-    0 30px 60px -20px color-mix(in srgb, var(--tone) 45%, transparent);
+    inset 0 0 0 1px rgb(255 157 122 / 0.32),
+    0 30px 70px -30px rgb(255 122 82 / 0.35);
 }
-.featureArt {
+.featureArt,
+.trustArt {
   position: relative;
-  display: grid;
-  place-items: end center;
-  padding-bottom: 6%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 1.4rem;
-  background: var(--tone-art);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(80% 90% at 50% 45%, rgb(255 122 82 / 0.07), transparent 70%),
+    linear-gradient(180deg, rgb(10 12 30 / 0.7), rgb(10 12 30 / 0.35));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+.featureArt::after,
+.trustArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(closest-side, black, transparent);
+}
+.featureCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .featureImg {
   position: absolute;
@@ -837,11 +854,11 @@
 .featureText h3::before {
   content: "";
   display: block;
-  width: 2.25rem;
-  height: 0.3rem;
+  width: 1.75rem;
+  height: 2px;
   margin-bottom: 0.9rem;
   border-radius: 1rem;
-  background: var(--tone);
+  background: #ff9d7a;
 }
 .featureText p {
   margin-top: 0.6rem;
@@ -864,37 +881,37 @@
 }
 .example {
   overflow: hidden;
-  border-radius: 2rem;
-  background: var(--color-surface);
-  box-shadow:
-    0 0 0 2px var(--color-line),
-    0 6px 0 var(--tone);
-  transition: translate 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+  border-radius: 1.75rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  transition:
+    translate 0.4s cubic-bezier(0.3, 0.7, 0.2, 1),
+    box-shadow 0.4s;
 }
 .example:hover {
-  translate: 0 -6px;
+  translate: 0 -4px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 157 122 / 0.32),
+    0 30px 70px -30px rgb(255 122 82 / 0.35);
 }
+/* A real photograph, full bleed, fading into the card at the bottom. */
 .examplePhoto {
   position: relative;
-  display: grid;
-  place-items: end center;
-  padding-bottom: 5%;
-  aspect-ratio: 4 / 3.3;
-  margin: 0.9rem 0.9rem 0;
+  aspect-ratio: 4 / 3.4;
   overflow: hidden;
-  border-radius: 1.4rem;
-  background: var(--tone-art);
+}
+.examplePhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgb(13 16 36 / 0.85));
+  pointer-events: none;
 }
 .exampleImg {
-  position: absolute;
-  left: 50%;
-  bottom: 7%;
-  translate: -50% 0;
-  width: auto;
-  object-fit: contain;
-  height: 84%;
-  max-width: 92%;
-  transition: scale 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .example:hover .exampleImg {
   scale: 1.05;
@@ -1005,26 +1022,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.trustItem {
-  padding: 1.75rem 1.6rem 1.9rem;
-  border-radius: 1.75rem;
-  background:
-    linear-gradient(160deg, var(--tone-soft), transparent 65%),
-    var(--color-surface);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone) 25%, transparent);
+.trustItem p,
+.trustItem h3 {
+  padding-inline: 0.9rem;
 }
-.trustIcon {
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 1rem;
-  background: var(--tone);
-  color: var(--color-ink);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--tone) 55%, black);
+.trustItem p {
+  padding-bottom: 1rem;
 }
 .trustItem h3 {
-  margin-top: 1.25rem;
+  margin-top: 1.1rem;
   font-size: 1.2rem;
   font-weight: 800;
 }
@@ -1032,6 +1038,11 @@
   margin-top: 0.5rem;
   line-height: 1.6;
   color: var(--color-muted);
+}
+
+/* "Daniel never saw our name": the brand switcher on a faint warm light. */
+.yours {
+  background: radial-gradient(50rem 30rem at 70% 50%, rgb(255 122 82 / 0.07), transparent 70%);
 }
 
 /* ---------- Demo ---------- */
@@ -1082,11 +1093,10 @@
   .demoHelper {
     display: grid;
     place-items: center;
-    width: 15rem;
+    position: relative;
+    width: 22rem;
     aspect-ratio: 1;
-    margin-top: 3rem;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 122 82 / 0.175), rgb(255 170 130 / 0.042) 60%, transparent);
+    margin-top: 2rem;
   }
 }
 .demoHelperImg {
@@ -1118,14 +1128,12 @@
 }
 .faq details {
   border-radius: 1.4rem;
-  background: var(--color-surface);
-  box-shadow: 0 0 0 2px var(--color-line);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
   transition: box-shadow 0.25s;
 }
 .faq details[open] {
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--tone) 55%, transparent),
-    0 5px 0 var(--tone);
+  box-shadow: inset 0 0 0 1px rgb(255 157 122 / 0.35);
 }
 .faq summary {
   display: flex;
@@ -1154,7 +1162,7 @@
 }
 .faq details[open] summary span {
   rotate: 45deg;
-  background: var(--tone);
+  background: #ff9d7a;
   color: var(--color-ink);
 }
 .faq details p {
@@ -1271,5 +1279,67 @@
   to {
     transform: translateY(-6vh);
     opacity: 0.25;
+  }
+}
+
+/* ---------- Phones: tighter rhythm, smaller art, cards that read in one glance ---------- */
+@media (width < 700px) {
+  .section {
+    padding-block: 3.75rem;
+  }
+  .bento,
+  .exampleGrid,
+  .trustGrid {
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+  .featureArt {
+    aspect-ratio: 16 / 9;
+  }
+  .featureText {
+    padding: 1rem 0.6rem 0.75rem;
+  }
+  .featureText h3 {
+    font-size: 1.15rem;
+  }
+  .featureText p,
+  .trustItem p {
+    font-size: 0.95rem;
+  }
+  /* Trust: the drawing beside the words, not above them. */
+  .trustItem {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 0.25rem;
+    align-items: start;
+  }
+  .trustArt {
+    grid-row: 1 / span 2;
+    aspect-ratio: 1;
+  }
+  .trustItem h3 {
+    margin-top: 0.6rem;
+    font-size: 1.05rem;
+  }
+  .trustItem p {
+    margin-top: 0.3rem;
+    padding-bottom: 0.4rem;
+  }
+  .examplePhoto {
+    aspect-ratio: 16 / 10;
+  }
+  .heroInner {
+    padding-block: 6.5rem 0;
+  }
+  .kinetic {
+    font-size: clamp(2.6rem, 12vw, 3.4rem);
+  }
+  .heroLeadText {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+  }
+  .heroEyebrow {
+    font-size: 0.72rem;
   }
 }

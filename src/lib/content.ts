@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icons";
+import type { ShapeName } from "@/components/motion/glyphs";
 
 /*
  * The words of the site, product first. Pages read everything from here, so most changes to the
@@ -40,10 +41,10 @@ export const AUDIENCES = [
 export const MANIFESTO =
   "Sunday, 9\u00a0pm. Priya runs training at Harbour Logistics. Tomorrow, twelve new starters arrive, Daniel among them. Their training is an 80‑page PDF, a signature box and *“just* *ask* *Dave.”* Dave is on holiday. So this week, *AI* *does* *the* *teaching.*";
 
-/** The picture beside the prologue: Daniel on Sunday night, facing the PDF. */
+/** The picture beside the prologue: Priya on Sunday night, the training binder beside her. */
 export const SUNDAY = {
-  image: "/art-v7/day-sun.webp",
-  alt: "Daniel on his sofa on Sunday night, overwhelmed by a long PDF on his laptop",
+  image: "/scenes-brand/sun.webp",
+  alt: "Priya at her kitchen table on Sunday night, a laptop open and a thick training binder beside her",
 };
 
 /** The week itself, one day per step (components/motion/steps-story.tsx). */
@@ -55,7 +56,7 @@ export const HOW = {
     {
       label: "Mon",
       time: "8:12\u00a0am",
-      image: "/art-v7/day-mon.webp",
+      image: "/scenes-brand/mon.webp",
       title: "The handbook goes in.",
       text: "Priya drops the safety handbook into Aptilune before her first coffee. Scanned pages, old slides, a policy from 2019. Messy is fine. The AI reads every page.",
       tone: "coral",
@@ -63,7 +64,7 @@ export const HOW = {
     {
       label: "Tue",
       time: "11:40\u00a0am",
-      image: "/art-v7/day-tue.webp",
+      image: "/scenes-brand/tue.webp",
       title: "By lunch, a course.",
       text: "Eight short lessons, a narrator, practice questions and a final check, drafted by the AI. Priya fixes two answers, adds a photo of the real loading bay and presses approve.",
       tone: "mint",
@@ -71,7 +72,7 @@ export const HOW = {
     {
       label: "Wed",
       time: "7:50\u00a0am",
-      image: "/art-v7/day-wed.webp",
+      image: "/scenes-brand/wed.webp",
       title: "Daniel learns on the bus.",
       text: "Seven minutes a lesson, taught out loud by Maya, Harbour’s AI instructor. He gets the pallet question wrong, hears why, and gets it right the second time. Nobody booked a training room.",
       tone: "gold",
@@ -79,7 +80,7 @@ export const HOW = {
     {
       label: "Thu",
       time: "2:04\u00a0am",
-      image: "/art-v7/day-thu.webp",
+      image: "/scenes-brand/thu.webp",
       title: "A question nobody else is awake for.",
       text: "Does the edge of a load matter more than its weight? Daniel asks. The AI tutor answers in two sentences and points to page 12 of the handbook. Dave would have said the same, eventually.",
       tone: "teal",
@@ -87,7 +88,7 @@ export const HOW = {
     {
       label: "Fri",
       time: "4:55\u00a0pm",
-      image: "/art-v7/day-fri.webp",
+      image: "/scenes-brand/fri.webp",
       title: "Twelve green ticks.",
       text: "Daniel passes with 92%, and the other eleven are done by Friday afternoon. Priya checks the board, closes her laptop and leaves at five. On a Friday.",
       tone: "peach",
@@ -103,44 +104,44 @@ export const FEATURES = {
   text: "None of it needed a trainer in the room. All of it needed a trainer’s say‑so.",
   items: [
     {
-      image: "/art-v5/feat-tutor.webp",
+      art: "chat",
       title: "Answers from your pages, at any hour",
       text: "Typed or spoken, at 2\u00a0am or 2\u00a0pm. The AI tutor only answers from your published courses and shows the page each answer came from. No guessing, no internet rumours.",
       tone: "coral",
       wide: true,
     },
     {
-      image: "/art-v5/feat-voice.webp",
+      art: "wave",
       title: "A voice, not a wall of text",
       text: "Maya is an AI instructor with the name, face and voice Harbour picked. Daniel interrupted her twice. She didn’t mind.",
       tone: "gold",
     },
     {
-      image: "/art-v5/feat-quiz.webp",
+      art: "quiz",
       title: "Practice that sticks",
       text: "Real situations from your handbook, not trivia. A wrong answer gets an explanation, and first tries count, so a score means something.",
       tone: "mint",
     },
     {
-      image: "/art-v5/feat-progress.webp",
+      art: "progress",
       title: "Know who’s ready",
       text: "Who’s finished, who’s stuck, and on which question, by person, team or course. Certificates go out on their own.",
       tone: "teal",
     },
     {
-      image: "/art-v5/feat-brand.webp",
+      art: "brand",
       title: "Your name above the door",
       text: "Daniel saw Harbour’s logo, colours and web address. Never ours. Several companies or departments? Each gets an academy of its own.",
       tone: "peach",
     },
     {
-      image: "/art-v5/obj-check.webp",
+      art: "approve",
       title: "Nothing goes live without you",
       text: "The AI wrote Tuesday’s first draft in minutes. Priya had the last word. Every course waits for a real person to press approve.",
       tone: "gold",
       wide: true,
     },
-  ] satisfies { image: string; title: string; text: string; tone: Tone; wide?: boolean }[],
+  ] satisfies { art: ShapeName; title: string; text: string; tone: Tone; wide?: boolean }[],
 };
 
 export const EXAMPLES = {
@@ -148,8 +149,8 @@ export const EXAMPLES = {
   text: "Swap the loading bay for a lecture hall or a shop floor and the week goes the same way, because every course is built from that place’s own material.",
   items: [
     {
-      src: "/art-v5/ex-warehouse.webp",
-      alt: "A warehouse worker in a hi-vis vest reading a lesson on a tablet, with Aptilune’s AI tutor beside him",
+      src: "/scenes-brand/night.webp",
+      alt: "A night-shift warehouse worker in a hi-vis vest reading a lesson on a tablet between the racks",
       tag: "Logistics",
       when: "3:10 am · Night shift",
       live: "Asking the tutor",
@@ -158,18 +159,18 @@ export const EXAMPLES = {
       tone: "gold",
     },
     {
-      src: "/art-v5/ex-university.webp",
-      alt: "Two university students at a laptop while Aptilune’s AI tutor explains",
+      src: "/scenes-brand/uni.webp",
+      alt: "A university student with earbuds following a lesson on her laptop in the library at dusk",
       tag: "University",
       when: "4:50 pm · University library",
       live: "Explaining it a third way",
       title: "The lecture that kept going",
-      text: "Two students, one argument about the median. The tutor explains it a third way, straight from Dr Okafor’s slides. They were both right. Sort of.",
+      text: "Ama didn’t get the median the first time, or the second. The tutor explained it a third way, straight from Dr Okafor’s slides. Then she explained it to her study group.",
       tone: "mint",
     },
     {
-      src: "/art-v5/ex-shop.webp",
-      alt: "A shop owner following a lesson on a tablet at her counter, with Aptilune’s AI tutor",
+      src: "/scenes-brand/shop.webp",
+      alt: "A shop owner reading a lesson on a tablet at her counter before opening",
       tag: "Retail",
       when: "8:40 am · Before opening",
       live: "Lesson done in 5 min",
@@ -203,7 +204,7 @@ export const TRUST = {
     { icon: "lock", title: "Private by default", text: "Course material, screens and recordings are only shown to people who have signed in.", tone: "mint" },
     { icon: "users", title: "The right view for everyone", text: "Admins, trainers, managers and learners each see what they need. Nothing more.", tone: "gold" },
     { icon: "cloud", title: "Our cloud or yours", text: "We host it for you, or you run it in your own cloud as a container. Your call.", tone: "teal" },
-  ] satisfies { icon: IconName; title: string; text: string; tone: Tone }[],
+  ] satisfies { icon: ShapeName & IconName; title: string; text: string; tone: Tone }[],
 };
 
 export const DEMO = {

@@ -353,12 +353,12 @@
   box-shadow: 0 0 0 2px rgb(255 157 122 / 0.5);
 }
 .note[data-at="a"] {
-  right: clamp(14rem, 24vw, 24rem);
-  top: 16%;
+  right: clamp(4rem, 9vw, 9rem);
+  top: 13%;
 }
 .note[data-at="b"] {
-  right: clamp(1rem, 3vw, 3rem);
-  top: 24%;
+  right: clamp(1rem, 2.5vw, 3rem);
+  top: 26%;
 }
 .note[data-at="c"] {
   right: clamp(22rem, 33vw, 33rem);
@@ -376,32 +376,23 @@
   }
 }
 
-/* Phones: the stage sits under the headline, smaller. */
+/* Phones and tablets: one compact layer under the headline. The globe glows behind the top of
+   the product window; the floating notes stay on big screens. */
 @media (width < 1000px) {
   .stage {
     position: relative;
     inset: auto;
-    height: 34rem;
-    margin-top: 1rem;
+    height: min(30rem, 125vw);
+    margin-top: 0.5rem;
   }
   .window {
     left: 50%;
     right: auto;
-    bottom: 0;
-    width: min(92%, 24rem);
-    transform: translateX(-50%) perspective(1200px) rotateX(6deg);
-    transform-origin: 50% 100%;
+    bottom: 1rem;
+    width: min(92%, 26rem);
+    transform: translateX(-50%);
   }
-  .note[data-at="a"] {
-    right: auto;
-    left: 4%;
-    top: 4%;
-  }
-  .note[data-at="b"] {
-    right: 4%;
-    top: 22%;
-  }
-  .note[data-at="c"] {
+  .note {
     display: none;
   }
 }

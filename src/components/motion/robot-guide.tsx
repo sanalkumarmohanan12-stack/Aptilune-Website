@@ -1,19 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/icons";
+import { LineArt } from "./line-art";
 import s from "./robot-guide.module.css";
 
 type Pose = "wave" | "point" | "cheer" | "think" | "read";
-
-const POSES: Record<Pose, string> = {
-  wave: "/art-v5/robot-wave.webp",
-  point: "/art-v5/robot-point.webp",
-  cheer: "/art-v5/robot-cheer.webp",
-  think: "/art-v5/robot-think.webp",
-  read: "/art-v5/robot-read.webp",
-};
 
 /** What the guide says beside each part of the page, keyed by the part's data-guide value. */
 const LINES: Record<string, { pose: Pose; say: string }> = {
@@ -77,18 +69,7 @@ export function RobotGuide() {
       </p>
       <a href="#demo" className={s.bubble} onMouseEnter={() => setQuietAt(null)}
         onMouseLeave={() => setQuietAt(at)} aria-label="Book a demo">
-        {(Object.keys(POSES) as Pose[]).map((p) => (
-          <Image
-            key={p}
-            src={POSES[p]}
-            alt=""
-            width={600}
-            height={600}
-            sizes="7rem"
-            className={s.pose}
-            data-on={p === line.pose || undefined}
-          />
-        ))}
+        <LineArt shapes={["globe"]} size={0.26} className={s.orb} />
       </a>
       <button
         type="button"

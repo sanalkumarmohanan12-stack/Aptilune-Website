@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { BrandSwitch } from "@/components/home/brand-switch";
 import { HeroStage } from "@/components/motion/hero-stage";
-import { RotatingWord } from "@/components/motion/rotating-word";
+import { LineArt } from "@/components/motion/line-art";
 import { ScrollLit } from "@/components/motion/scroll-lit";
 import { WeekFilm } from "@/components/motion/week-film";
 import { Words } from "@/components/motion/words";
@@ -91,11 +91,11 @@ function Audiences() {
 /** The prologue to the week: one statement that lights up as it is scrolled through. */
 function Manifesto() {
   return (
-    <section className={s.manifesto} aria-label="Meet Daniel">
+    <section className={s.manifesto} aria-label="Sunday night">
       <div className="wrap">
         <ScrollLit
           text={MANIFESTO}
-          art={<Image src={SUNDAY.image} alt={SUNDAY.alt} width={1024} height={1024} sizes="34rem" />}
+          art={<Image src={SUNDAY.image} alt={SUNDAY.alt} width={1536} height={1024} sizes="36vw" />}
         />
       </div>
     </section>
@@ -154,7 +154,7 @@ function Features() {
               className={`${s.feature} ${s[f.tone]} ${"wide" in f && f.wide ? s.featureWide : ""}`}
             >
               <div className={s.featureArt}>
-                <Image src={f.image} alt="" width={600} height={600} sizes="(max-width: 900px) 60vw, 22vw" className={s.featureImg} />
+                <LineArt shapes={[f.art]} size={0.4} className={s.featureCanvas} />
               </div>
               <div className={s.featureText}>
                 <h3>{f.title}</h3>
@@ -177,7 +177,7 @@ function Examples() {
           {EXAMPLES.items.map((e, i) => (
             <Reveal as="li" tilt key={e.title} delay={i * 0.1} className={`${s.example} ${s[e.tone]}`}>
               <div className={s.examplePhoto}>
-                <Image src={e.src} alt={e.alt} width={900} height={900} sizes="(max-width: 900px) 80vw, 26vw" className={s.exampleImg} />
+                <Image src={e.src} alt={e.alt} width={1536} height={1024} sizes="(max-width: 900px) 92vw, 30vw" className={s.exampleImg} />
                 <span className={s.exampleTag}>{e.tag}</span>
                 <span className={s.exampleLive}>
                   <i /> {e.live}
@@ -211,7 +211,7 @@ function Try() {
 
 function Yours() {
   return (
-    <section className={`${s.section} ${s.light}`} data-guide="yours">
+    <section className={`${s.section} ${s.yours}`} data-guide="yours">
       <div className={`wrap ${s.split}`}>
         <Head title={YOURS.title} text={YOURS.text} stacked paint="path-text" />
         <Reveal>
@@ -230,9 +230,9 @@ function Trust() {
         <ul className={s.trustGrid}>
           {TRUST.items.map((t, i) => (
             <Reveal as="li" tilt key={t.title} delay={i * 0.08} className={`${s.trustItem} ${s[t.tone]}`}>
-              <span className={s.trustIcon}>
-                <Icon name={t.icon} className="size-6" />
-              </span>
+              <div className={s.trustArt}>
+                <LineArt shapes={[t.icon]} size={0.4} className={s.featureCanvas} />
+              </div>
               <h3>{t.title}</h3>
               <p>{t.text}</p>
             </Reveal>
@@ -250,7 +250,7 @@ function Demo() {
         <div>
           <Head title={DEMO.title} text={DEMO.text} stacked />
           <div className={s.demoHelper} aria-hidden="true">
-            <Image src="/art-v5/robot-wave.webp" alt="" width={600} height={600} sizes="14rem" className={`float ${s.demoHelperImg}`} />
+            <LineArt shapes={["globe", "cards"]} size={0.36} className={s.featureCanvas} />
           </div>
         </div>
         <Reveal className={s.formCard}>
@@ -263,7 +263,7 @@ function Demo() {
 
 function Faq() {
   return (
-    <section id="faq" className={`${s.section} ${s.light} ${s.faqSection}`} data-guide="faq">
+    <section id="faq" className={`${s.section} ${s.faqSection}`} data-guide="faq">
       <div className="wrap">
         <Reveal className={s.head}>
           <h2 className={s.sectionTitle}>

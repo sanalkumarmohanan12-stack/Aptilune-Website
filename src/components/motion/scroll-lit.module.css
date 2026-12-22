@@ -23,26 +23,33 @@
 }
 .art img {
   display: block;
-  width: min(100%, 34rem);
+  width: 100%;
   height: auto;
-  margin-inline: auto;
-  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35));
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 62% 40%;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 40px 90px -30px rgb(0 0 0 / 0.8),
+    0 0 80px -20px rgb(255 122 82 / 0.22);
+  scale: calc(1.06 - min(1, var(--p) * 2) * 0.06);
 }
-.art::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 1%;
-  width: 60%;
-  height: 7%;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(4 5 14 / 0.75), transparent);
-  z-index: -1;
+.art {
+  overflow: clip;
+  border-radius: 1.5rem;
 }
 @media (width < 1000px) {
   .art {
     display: none;
+  }
+  /* On a phone the statement lights up over a shorter scroll. */
+  .lit {
+    height: 120vh;
+    padding-top: 3vh;
+  }
+  .pin {
+    top: 14vh;
   }
 }
 .text {
