@@ -108,7 +108,7 @@ export function Studio() {
       <div className={s.top}>
         <div className={s.brand}>
           <Image
-            src="/brand/aptilune-emblem.png"
+            src="/brand/aptilune-mark.png"
             width={25}
             height={25}
             alt=""

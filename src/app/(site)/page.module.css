@@ -171,7 +171,7 @@
   background: #ffc531;
 }
 .kinetic {
-  margin-top: 1.25rem;
+  margin-top: 0;
   font-size: clamp(3rem, 7.4vw, 7.5rem);
   font-weight: 800;
   line-height: 0.96;
@@ -528,71 +528,72 @@
 /* ---------- Who it's for ---------- */
 
 .audiences {
-  display: grid;
-  gap: 1rem;
-  padding-block: 2.5rem 3.5rem;
-  overflow: hidden;
+  border-bottom: 1px solid var(--color-line);
 }
-.audiences > p {
-  text-align: center;
-  font-size: 0.9rem;
-  font-weight: 700;
+.audRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem 3rem;
+  padding-block: 2rem;
+}
+.audRow > p {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
-/* The ribbon: two identical lists side by side, sliding one list's width to the left, forever. */
-.ribbon {
+.audRow ul {
   display: flex;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  width: 100%;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
 }
-.ribbon ul {
+.audRow li {
   display: flex;
-  flex: none;
-  gap: 0.75rem;
-  padding-right: 0.75rem;
-  animation: ribbon 38s linear infinite;
-}
-.ribbon:hover ul {
-  animation-play-state: paused;
-}
-@keyframes ribbon {
-  to {
-    translate: -100% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ribbon ul {
-    animation: none;
-  }
-  .ribbon ul + ul {
-    display: none;
-  }
-  .ribbon ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    flex: 1;
-  }
-}
-.audiences li {
-  display: inline-flex;
-  flex: none;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1rem;
-  border: 2px solid var(--color-line);
-  border-radius: 2rem;
-  font-size: 0.92rem;
-  font-weight: 650;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
 }
-/* Each audience a solid bright pill. */
-.audiences li {
-  border-color: var(--tone);
+.audRow li span {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem;
   background: var(--tone);
   color: var(--tone-text);
 }
-.audiences li svg {
-  color: var(--tone-text);
+@media (width < 1100px) {
+  .audRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .audRow ul {
+    justify-content: flex-start;
+  }
+}
+@media (width < 700px) {
+  .audRow {
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+  .audRow ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1rem;
+    width: 100%;
+  }
+  .audRow li {
+    font-size: 0.9rem;
+  }
+  .audRow li span {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
 }
 
 /* ---------- How it works ---------- */
@@ -1358,7 +1359,7 @@
     aspect-ratio: 16 / 10;
   }
   .heroInner {
-    padding-block: 6.5rem 0;
+    padding-block: 7.5rem 0;
   }
   .kinetic {
     font-size: clamp(2.6rem, 12vw, 3.4rem);

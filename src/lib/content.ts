@@ -9,16 +9,7 @@ import type { ShapeName } from "@/components/motion/glyphs";
  * humour, no buzzwords. Say what happens, not what it "empowers".
  */
 
-/** The sections listed in the bar at the top. */
-export const NAV = [
-  { href: "/#how", label: "The week" },
-  { href: "/#features", label: "Features" },
-  { href: "/#examples", label: "Examples" },
-  { href: "/#faq", label: "FAQ" },
-];
-
 export const HERO = {
-  // The last word of the headline keeps changing (components/motion/rotating-word.tsx).
   lines: ["Your handbook,", "taught by AI."],
   text: "Aptilune reads your documents, builds the course, teaches it out loud and answers every question at 2\u00a0am, straight from your own pages. You approve it. Your people learn it.",
   primary: "Book a demo",

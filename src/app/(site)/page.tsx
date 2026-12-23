@@ -39,9 +39,6 @@ function Hero() {
       <HeroStage />
       <div className={`wrap ${s.heroInner}`}>
         <div className={s.heroLead}>
-          <p className={s.heroEyebrow}>
-            <span /> AI that teaches what your organisation knows
-          </p>
           <h1 className={s.kinetic}>
             {HERO.lines.map((line, i) => (
               <span key={line} className={s.kLine}>
@@ -67,24 +64,24 @@ function Hero() {
   );
 }
 
+/** Who it is for: a still row under the hero, each audience with its own colour. */
 function Audiences() {
   return (
-    <div className={s.audiences}>
-      <p className="wrap">Made for</p>
-      {/* The list twice over, sliding left forever; the copy is hidden from screen readers. */}
-      <div className={s.ribbon}>
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1 || undefined}>
-            {[...AUDIENCES, ...AUDIENCES].map((a, i) => (
-              <li key={i} className={s[a.tone]}>
-                <Icon name={a.icon} className="size-4.5" />
-                {a.label}
-              </li>
-            ))}
-          </ul>
-        ))}
+    <section className={s.audiences} aria-label="Who it’s for">
+      <div className={`wrap ${s.audRow}`}>
+        <p>Built for</p>
+        <ul>
+          {AUDIENCES.map((a) => (
+            <li key={a.label} className={s[a.tone]}>
+              <span>
+                <Icon name={a.icon} className="size-5" />
+              </span>
+              {a.label}
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }
 
