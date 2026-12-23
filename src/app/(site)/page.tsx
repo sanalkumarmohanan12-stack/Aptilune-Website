@@ -1,17 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DemoForm } from "@/components/demo/demo-form";
+import { Hook } from "@/components/home/hook";
 import { Studio } from "@/components/home/studio";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { BrandSwitch } from "@/components/home/brand-switch";
 import { HeroStage } from "@/components/motion/hero-stage";
 import { LineArt } from "@/components/motion/line-art";
-import { ScrollLit } from "@/components/motion/scroll-lit";
 import { WeekFilm } from "@/components/motion/week-film";
 import { Words } from "@/components/motion/words";
 import { TOUR_URL } from "@/lib/brand";
-import { AUDIENCES, DEMO, EXAMPLES, FAQ, FEATURES, HERO, HOW, MANIFESTO, SUNDAY, TRUST, TRY, YOURS } from "@/lib/content";
+import { AUDIENCES, DEMO, EXAMPLES, FAQ, FEATURES, HERO, HOOK, HOW, TRUST, TRY, YOURS } from "@/lib/content";
 import s from "./page.module.css";
 
 /** The home page: what Aptilune is, how it works, what it does, and a way to see it. */
@@ -20,7 +20,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Audiences />
-      <Manifesto />
+      <Problem />
       <How />
       <Features />
       <Examples />
@@ -53,7 +53,7 @@ function Hero() {
             <Link href="/#demo" className="btn">
               {HERO.primary}
             </Link>
-            <Link href="/#how" className="btn-quiet">
+            <Link href="/#what" className="btn-quiet">
               <Icon name="play" className="size-4 text-mint" />
               {HERO.secondary}
             </Link>
@@ -85,15 +85,22 @@ function Audiences() {
   );
 }
 
-/** The prologue to the week: one statement that lights up as it is scrolled through. */
-function Manifesto() {
+/** The hook: what Aptilune is, the problem it solves, and a machine to play with. */
+function Problem() {
   return (
-    <section className={s.manifesto} aria-label="Sunday night">
+    <section id="what" className={s.problem} data-guide="what">
       <div className="wrap">
-        <ScrollLit
-          text={MANIFESTO}
-          art={<Image src={SUNDAY.image} alt={SUNDAY.alt} width={1536} height={1024} sizes="36vw" />}
-        />
+        <Head title={HOOK.title} text={HOOK.text} paint="path-text" />
+        <Hook />
+        <ul className={s.fixes}>
+          {HOOK.fixes.map((f) => (
+            <li key={f.after} className={s[f.tone]}>
+              <span className={s.before}>{f.before}</span>
+              <Icon name="arrow" className={`size-5 ${s.fixArrow}`} />
+              <strong>{f.after}</strong>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

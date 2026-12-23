@@ -1,0 +1,486 @@
+/* The hook under the hero (hook.tsx): document → Aptilune → course, voice and tutor. */
+
+.machine {
+  --tone: #2f5bff;
+  --tone-soft: #e8eeff;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  margin-top: 3rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 2rem;
+  background: #f4f6fb;
+  box-shadow: inset 0 0 0 1px #e3e7f0;
+}
+.machine[data-tone="coral"],
+.pick[data-tone="coral"] {
+  --tone: #ff4d4f;
+  --tone-soft: #ffe4e4;
+}
+.machine[data-tone="mint"],
+.pick[data-tone="mint"] {
+  --tone: #16c47f;
+  --tone-soft: #dcf7ea;
+}
+.machine[data-tone="gold"],
+.pick[data-tone="gold"] {
+  --tone: #ffc531;
+  --tone-soft: #fff3d1;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4b5370;
+}
+.label b {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #0b1230;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+/* The three sample documents. */
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #e3e7f0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0b1230;
+  cursor: pointer;
+  transition: box-shadow 0.2s, background-color 0.2s;
+}
+.pick svg {
+  color: var(--tone);
+}
+.pick:hover {
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+.pick[aria-pressed="true"] {
+  background: var(--tone-soft);
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+
+/* The document: a sheet with two more behind it, and pieces that fly off to be read. */
+.paper {
+  position: relative;
+  height: 15rem;
+  margin: 0.5rem 1rem 0 0.5rem;
+}
+.paper > i {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1px 0 #e3e7f0, 0 10px 24px -14px rgb(11 18 48 / 0.3);
+}
+.paper > i:nth-child(1) {
+  rotate: 5deg;
+  translate: 0.8rem 0.3rem;
+}
+.paper > i:nth-child(2) {
+  rotate: 2.5deg;
+  translate: 0.4rem 0.1rem;
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.25rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e3e7f0, 0 16px 30px -18px rgb(11 18 48 / 0.35);
+}
+.band {
+  width: 2.5rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--tone);
+}
+.sheet strong {
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: #0b1230;
+}
+.sheet small {
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  color: #4b5370;
+}
+.sheet em {
+  display: block;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #e8ebf3;
+}
+.machine[data-phase="running"] .sheet em {
+  background: linear-gradient(90deg, #e8ebf3 40%, var(--tone-soft) 50%, #e8ebf3 60%) 0 0 / 300% 100%;
+  animation: scan 1.2s linear infinite;
+}
+.flyer {
+  position: absolute;
+  top: calc(30% + var(--k) * 9%);
+  right: 1rem;
+  width: 3rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--tone);
+  opacity: 0;
+}
+.machine[data-phase="running"] .flyer {
+  animation: fly 1.5s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--k) * 0.3s) infinite;
+}
+.caption {
+  font-size: 0.9rem;
+  color: #4b5370;
+}
+
+/* Aptilune at work: the button and the checklist. */
+.core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+.go {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background: #2f5bff;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 16px 30px -12px rgb(47 91 255 / 0.6), inset 0 -4px 0 rgb(0 0 0 / 0.15);
+  transition: scale 0.2s, background-color 0.3s;
+}
+.go:hover {
+  scale: 1.05;
+}
+.go:active {
+  scale: 0.97;
+}
+.machine[data-phase="done"] .go {
+  background: #16c47f;
+  box-shadow: 0 16px 30px -12px rgb(22 196 127 / 0.6), inset 0 -4px 0 rgb(0 0 0 / 0.15);
+}
+.ring {
+  position: absolute;
+  inset: -0.5rem;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+.machine[data-phase="idle"] .ring {
+  border-color: rgb(47 91 255 / 0.35);
+  animation: pulse 1.8s ease-out infinite;
+}
+.machine[data-phase="running"] .ring {
+  border-color: #2f5bff #ffc531 #ff4d4f #16c47f;
+  animation: spin 1s linear infinite;
+}
+.goText {
+  font-weight: 800;
+  color: #0b1230;
+}
+.steps {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  width: 100%;
+  text-align: left;
+  font-size: 0.88rem;
+  color: #8a91a8;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: color 0.3s;
+}
+.steps li span {
+  flex-shrink: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #cfd5e3;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.steps li[data-state="now"] {
+  color: #0b1230;
+  font-weight: 700;
+}
+.steps li[data-state="now"] span {
+  box-shadow: inset 0 0 0 2px #2f5bff;
+  animation: blink 0.75s ease-in-out infinite alternate;
+}
+.steps li[data-state="done"] {
+  color: #0b1230;
+}
+.steps li[data-state="done"] span {
+  background: #16c47f;
+  box-shadow: none;
+}
+
+/* What people get: each part arrives when its step is ticked. */
+.result {
+  display: grid;
+  gap: 0.75rem;
+}
+.card,
+.chips,
+.chat {
+  opacity: 0.18;
+  filter: grayscale(1);
+  translate: 0 0.5rem;
+  transition: opacity 0.5s, translate 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), filter 0.5s;
+}
+.card[data-on],
+.chips[data-on],
+.chat[data-on] {
+  opacity: 1;
+  filter: none;
+  translate: 0 0;
+}
+.card {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e3e7f0, 0 12px 24px -18px rgb(11 18 48 / 0.35);
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+  font-weight: 800;
+  color: #0b1230;
+}
+.cardHead svg {
+  color: var(--tone);
+}
+.lessons {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: #0b1230;
+}
+.lessons li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.lessons li span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.45rem;
+  background: var(--tone-soft);
+  color: #0b1230;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: #0b1230;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.chips span:first-child svg {
+  color: #ffc531;
+}
+.chips span:last-child svg {
+  color: #16c47f;
+}
+.chat {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+.q {
+  justify-self: end;
+  max-width: 88%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: #2f5bff;
+  color: #fff;
+  font-weight: 600;
+}
+.a {
+  max-width: 92%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e3e7f0;
+  color: #0b1230;
+}
+.src {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #fff3d1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition: opacity 0.5s 0.2s, translate 0.5s 0.2s;
+}
+.after[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}
+.wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4b5370;
+}
+.tryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 800;
+  color: #2f5bff;
+}
+.tryLink:hover {
+  text-decoration: underline;
+}
+
+@keyframes scan {
+  to {
+    background-position: -150% 0;
+  }
+}
+@keyframes fly {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 9rem -2rem;
+    scale: 0.4;
+  }
+}
+@keyframes pulse {
+  from {
+    scale: 1;
+    opacity: 1;
+  }
+  to {
+    scale: 1.35;
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes blink {
+  to {
+    background: #2f5bff;
+  }
+}
+
+/* Tablet and phone: the three parts stack, the machine reads top to bottom. */
+@media (width < 1000px) {
+  .machine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .paper {
+    height: 11rem;
+  }
+  .flyer {
+    display: none;
+  }
+  .core {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 1.25rem;
+    align-items: center;
+    padding-block: 0.5rem;
+  }
+  .go {
+    grid-row: span 2;
+    width: 5rem;
+    height: 5rem;
+  }
+  .goText {
+    text-align: left;
+  }
+  .steps {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine *,
+  .machine *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

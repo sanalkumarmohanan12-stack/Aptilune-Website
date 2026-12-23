@@ -10,6 +10,7 @@ type Pose = "wave" | "point" | "cheer" | "think" | "read";
 /** What the guide says beside each part of the page, keyed by the part's data-guide value. */
 const LINES: Record<string, { pose: Pose; say: string }> = {
   hero: { pose: "wave", say: "Hi! I’m the AI teaching Daniel this week." },
+  what: { pose: "point", say: "Go on, press the button. I’m quick." },
   how: { pose: "point", say: "Monday to Friday. It goes fast." },
   features: { pose: "think", say: "I only answer from your pages. Scout’s honour." },
   examples: { pose: "read", say: "Same me. Very different Mondays." },

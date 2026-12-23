@@ -13,7 +13,7 @@ export const HERO = {
   lines: ["Your handbook,", "taught by AI."],
   text: "Aptilune reads your documents, builds the course, teaches it out loud and answers every question at 2\u00a0am, straight from your own pages. You approve it. Your people learn it.",
   primary: "Book a demo",
-  secondary: "Follow Daniel’s week",
+  secondary: "See it in action",
   bubbles: { ask: "Why does the edge matter more than the weight?", answer: "A load can tip long before it’s too heavy.", source: "Handbook, page 12", done: "Lesson 3 complete" },
 } as const;
 
@@ -26,62 +26,92 @@ export const AUDIENCES = [
 ] as const;
 
 /**
- * The prologue after the hero, lit word by word as it is scrolled (components/motion/scroll-lit.tsx).
- * Words wrapped in *stars* are painted.
+ * The hook under the hero: what Aptilune is and the problem it solves, then a machine the reader
+ * plays with (components/home/hook.tsx).
  */
-export const MANIFESTO =
-  "Sunday, 9\u00a0pm. Priya runs training at Harbour Logistics. Tomorrow, twelve new starters arrive, Daniel among them. Their training is an 80‑page PDF, a signature box and *“just* *ask* *Dave.”* Dave is on holiday. So this week, *AI* *does* *the* *teaching.*";
-
-/** The picture beside the prologue: Priya on Sunday night, the training binder beside her. */
-export const SUNDAY = {
-  image: "/scenes-brand/sun.webp",
-  alt: "Priya at her kitchen table on Sunday night, a laptop open and a thick training binder beside her",
-};
+export const HOOK = {
+  title: ["Most training is a PDF", "nobody finishes."],
+  text: "Aptilune is an AI that teaches what your organisation already knows. Give it your handbooks, slides and policies; it turns them into short courses, teaches them out loud and answers every question from your own pages.",
+  steps: ["Reading every page", "Finding what matters", "Writing the lessons", "Giving it a voice", "Ready to answer questions"],
+  docs: [
+    {
+      short: "Safety handbook",
+      icon: "shield",
+      tone: "coral",
+      name: "Warehouse safety handbook",
+      meta: "80 pages · scanned PDF",
+      reality: "Usually: a signature box and “just ask Dave.”",
+      lessons: 8,
+      questions: 24,
+      titles: ["Lifting without hurting your back", "Pallets and edges", "Forklift right of way"],
+      ask: "Does the edge of a load matter more than its weight?",
+      answer: "Often, yes. A load can tip long before it’s too heavy, so check the edges first.",
+      source: "Page 12",
+    },
+    {
+      short: "Course syllabus",
+      icon: "cap",
+      tone: "mint",
+      name: "Intro to biology, term 1",
+      meta: "42 pages · slides and notes",
+      reality: "Usually: 200 students and one office hour.",
+      lessons: 6,
+      questions: 18,
+      titles: ["How cells make energy", "DNA in ten minutes", "Writing up a lab"],
+      ask: "What do I need for the week 4 lab?",
+      answer: "Your notes from lesson 2 and a lab coat. The marking guide is in the course pack.",
+      source: "Page 9",
+    },
+    {
+      short: "Product guide",
+      icon: "building",
+      tone: "gold",
+      name: "Store product and returns guide",
+      meta: "120 pages · Word document",
+      reality: "Usually: read it on your first day, forget it by your second.",
+      lessons: 10,
+      questions: 30,
+      titles: ["Our returns policy", "Fitting a running shoe", "Saying no, nicely"],
+      ask: "Can a customer return shoes they’ve worn?",
+      answer: "Yes, within 30 days if they ran in them indoors. Outdoor wear goes to a manager.",
+      source: "Page 41",
+    },
+  ],
+  fixes: [
+    { before: "80 pages and a signature box", after: "Short lessons, taught out loud", tone: "coral" },
+    { before: "“Just ask Dave”", after: "An AI tutor that answers from your pages, at any hour", tone: "teal" },
+    { before: "Hoping they read it", after: "Knowing who’s ready, and who’s stuck", tone: "mint" },
+  ],
+} as const;
 
 /** The week itself, one day per step (components/motion/steps-story.tsx). */
 export const HOW = {
   film: "The whole week, in thirty seconds",
-  title: ["Twelve new starters.", "Five days."],
-  text: "Priya’s week, Daniel’s week, and what Aptilune’s AI was doing in between.",
+  title: ["One handbook.", "One week."],
+  text: "Priya runs training at Harbour Logistics. Daniel is one of her twelve new starters. Here’s their first week with Aptilune.",
   steps: [
     {
       label: "Mon",
       time: "8:12\u00a0am",
       image: "/scenes-brand/mon.webp",
-      title: "The handbook goes in.",
-      text: "Priya drops the safety handbook into Aptilune before her first coffee. Scanned pages, old slides, a policy from 2019. Messy is fine. The AI reads every page.",
+      title: "A handbook in. A course out.",
+      text: "Priya drops in the 80‑page safety handbook. By lunch the AI has drafted eight short lessons and a quiz. She fixes two answers and presses approve.",
       tone: "coral",
-    },
-    {
-      label: "Tue",
-      time: "11:40\u00a0am",
-      image: "/scenes-brand/tue.webp",
-      title: "By lunch, a course.",
-      text: "Eight short lessons, a narrator, practice questions and a final check, drafted by the AI. Priya fixes two answers, adds a photo of the real loading bay and presses approve.",
-      tone: "mint",
     },
     {
       label: "Wed",
       time: "7:50\u00a0am",
       image: "/scenes-brand/wed.webp",
       title: "Daniel learns on the bus.",
-      text: "Seven minutes a lesson, taught out loud by Maya, Harbour’s AI instructor. He gets the pallet question wrong, hears why, and gets it right the second time. Nobody booked a training room.",
+      text: "Seven minutes a lesson, taught out loud. A question at 2\u00a0am? The AI tutor answers from page 12. Nobody booked a training room.",
       tone: "gold",
-    },
-    {
-      label: "Thu",
-      time: "2:04\u00a0am",
-      image: "/scenes-brand/thu.webp",
-      title: "A question nobody else is awake for.",
-      text: "Does the edge of a load matter more than its weight? Daniel asks. The AI tutor answers in two sentences and points to page 12 of the handbook. Dave would have said the same, eventually.",
-      tone: "teal",
     },
     {
       label: "Fri",
       time: "4:55\u00a0pm",
       image: "/scenes-brand/fri.webp",
       title: "Twelve green ticks.",
-      text: "Daniel passes with 92%, and the other eleven are done by Friday afternoon. Priya checks the board, closes her laptop and leaves at five. On a Friday.",
+      text: "All twelve new starters are done. Priya checks who’s ready, closes her laptop and leaves at five. On a Friday.",
       tone: "peach",
     },
   ] as const,
